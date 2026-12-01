@@ -16,6 +16,7 @@
 !/data/
 /data/*
 !/data/drinks2.csv
+!/data/cannabis.csv
 !/data/README.md
 
 # Figures that Moodle pages load from GitHub Pages
@@ -24,3 +25,6 @@
 # Never publish, even if a rule above changes
 .quarto/
 __pycache__/
+
+/.quarto/
+**/*.quarto_ipynb

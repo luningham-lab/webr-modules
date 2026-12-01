@@ -107,31 +107,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="cell" data-setup="true" data-exercise="[&quot;zero_or&quot;,&quot;count_rr&quot;,&quot;profile_parts&quot;,&quot;emmeans_optional&quot;]">
+<div class="cell" data-setup="true" data-exercise="[&quot;zero_or&quot;,&quot;count_rr&quot;,&quot;profile_parts&quot;,&quot;overall_emmeans&quot;]">
 <script type="exercise-setup-zero_or-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJlbW1lYW5zX29wdGlvbmFsIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkocHNjbClcbmlmICghZXhpc3RzKFwiZHJpbmtzMlwiKSkge1xuICBkcmlua3MyIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9kcmlua3MyLmNzdlwiKVxuICBkcmlua3MyJGdyb3VwIDwtIGZhY3Rvcihkcmlua3MyJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxuemlwLmZpdCA8LSB6ZXJvaW5mbChkcmlua3MgfiBvZmZfY2FtcHVzICsgZ3JvdXAgfCBmaXJzdF95ZWFyICsgZ3JvdXAsIGRhdGEgPSBkcmlua3MyKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJvdmVyYWxsX2VtbWVhbnMiXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShNQVNTKTsgbGlicmFyeShwc2NsKTsgbGlicmFyeShlbW1lYW5zKVxuaWYgKCFleGlzdHMoXCJjYW5uYWJpc1wiKSkge1xuICBjYW5uYWJpcyA8LSByZWFkLmNzdihcImh0dHBzOi8vbHVuaW5naGFtLWxhYi5naXRodWIuaW8vd2Vici1tb2R1bGVzL2RhdGEvY2FubmFiaXMuY3N2XCIpXG4gIGNhbm5hYmlzJGdyb3VwIDwtIGZhY3RvcihjYW5uYWJpcyRncm91cCwgbGV2ZWxzID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSlcbn1cbm5iX2ZpdCAgIDwtIGdsbS5uYih1c2VzIH4gZ3JvdXAgKyBwZWVyX3VzZSArIHRvYmFjY28sIGRhdGEgPSBjYW5uYWJpcylcbnppbmJfZml0IDwtIHplcm9pbmZsKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbyB8IGdyb3VwICsgcGVlcl91c2UsXG4gICAgICAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGRpc3QgPSBcIm5lZ2JpblwiKSJ9
 </script>
 <script type="exercise-setup-count_rr-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJlbW1lYW5zX29wdGlvbmFsIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkocHNjbClcbmlmICghZXhpc3RzKFwiZHJpbmtzMlwiKSkge1xuICBkcmlua3MyIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9kcmlua3MyLmNzdlwiKVxuICBkcmlua3MyJGdyb3VwIDwtIGZhY3Rvcihkcmlua3MyJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxuemlwLmZpdCA8LSB6ZXJvaW5mbChkcmlua3MgfiBvZmZfY2FtcHVzICsgZ3JvdXAgfCBmaXJzdF95ZWFyICsgZ3JvdXAsIGRhdGEgPSBkcmlua3MyKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJvdmVyYWxsX2VtbWVhbnMiXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShNQVNTKTsgbGlicmFyeShwc2NsKTsgbGlicmFyeShlbW1lYW5zKVxuaWYgKCFleGlzdHMoXCJjYW5uYWJpc1wiKSkge1xuICBjYW5uYWJpcyA8LSByZWFkLmNzdihcImh0dHBzOi8vbHVuaW5naGFtLWxhYi5naXRodWIuaW8vd2Vici1tb2R1bGVzL2RhdGEvY2FubmFiaXMuY3N2XCIpXG4gIGNhbm5hYmlzJGdyb3VwIDwtIGZhY3RvcihjYW5uYWJpcyRncm91cCwgbGV2ZWxzID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSlcbn1cbm5iX2ZpdCAgIDwtIGdsbS5uYih1c2VzIH4gZ3JvdXAgKyBwZWVyX3VzZSArIHRvYmFjY28sIGRhdGEgPSBjYW5uYWJpcylcbnppbmJfZml0IDwtIHplcm9pbmZsKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbyB8IGdyb3VwICsgcGVlcl91c2UsXG4gICAgICAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGRpc3QgPSBcIm5lZ2JpblwiKSJ9
 </script>
 <script type="exercise-setup-profile_parts-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJlbW1lYW5zX29wdGlvbmFsIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkocHNjbClcbmlmICghZXhpc3RzKFwiZHJpbmtzMlwiKSkge1xuICBkcmlua3MyIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9kcmlua3MyLmNzdlwiKVxuICBkcmlua3MyJGdyb3VwIDwtIGZhY3Rvcihkcmlua3MyJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxuemlwLmZpdCA8LSB6ZXJvaW5mbChkcmlua3MgfiBvZmZfY2FtcHVzICsgZ3JvdXAgfCBmaXJzdF95ZWFyICsgZ3JvdXAsIGRhdGEgPSBkcmlua3MyKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJvdmVyYWxsX2VtbWVhbnMiXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShNQVNTKTsgbGlicmFyeShwc2NsKTsgbGlicmFyeShlbW1lYW5zKVxuaWYgKCFleGlzdHMoXCJjYW5uYWJpc1wiKSkge1xuICBjYW5uYWJpcyA8LSByZWFkLmNzdihcImh0dHBzOi8vbHVuaW5naGFtLWxhYi5naXRodWIuaW8vd2Vici1tb2R1bGVzL2RhdGEvY2FubmFiaXMuY3N2XCIpXG4gIGNhbm5hYmlzJGdyb3VwIDwtIGZhY3RvcihjYW5uYWJpcyRncm91cCwgbGV2ZWxzID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSlcbn1cbm5iX2ZpdCAgIDwtIGdsbS5uYih1c2VzIH4gZ3JvdXAgKyBwZWVyX3VzZSArIHRvYmFjY28sIGRhdGEgPSBjYW5uYWJpcylcbnppbmJfZml0IDwtIHplcm9pbmZsKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbyB8IGdyb3VwICsgcGVlcl91c2UsXG4gICAgICAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGRpc3QgPSBcIm5lZ2JpblwiKSJ9
 </script>
-<script type="exercise-setup-emmeans_optional-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJlbW1lYW5zX29wdGlvbmFsIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkocHNjbClcbmlmICghZXhpc3RzKFwiZHJpbmtzMlwiKSkge1xuICBkcmlua3MyIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9kcmlua3MyLmNzdlwiKVxuICBkcmlua3MyJGdyb3VwIDwtIGZhY3Rvcihkcmlua3MyJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxuemlwLmZpdCA8LSB6ZXJvaW5mbChkcmlua3MgfiBvZmZfY2FtcHVzICsgZ3JvdXAgfCBmaXJzdF95ZWFyICsgZ3JvdXAsIGRhdGEgPSBkcmlua3MyKSJ9
+<script type="exercise-setup-overall_emmeans-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3VudF9yciIsInByb2ZpbGVfcGFydHMiLCJvdmVyYWxsX2VtbWVhbnMiXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShNQVNTKTsgbGlicmFyeShwc2NsKTsgbGlicmFyeShlbW1lYW5zKVxuaWYgKCFleGlzdHMoXCJjYW5uYWJpc1wiKSkge1xuICBjYW5uYWJpcyA8LSByZWFkLmNzdihcImh0dHBzOi8vbHVuaW5naGFtLWxhYi5naXRodWIuaW8vd2Vici1tb2R1bGVzL2RhdGEvY2FubmFiaXMuY3N2XCIpXG4gIGNhbm5hYmlzJGdyb3VwIDwtIGZhY3RvcihjYW5uYWJpcyRncm91cCwgbGV2ZWxzID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSlcbn1cbm5iX2ZpdCAgIDwtIGdsbS5uYih1c2VzIH4gZ3JvdXAgKyBwZWVyX3VzZSArIHRvYmFjY28sIGRhdGEgPSBjYW5uYWJpcylcbnppbmJfZml0IDwtIHplcm9pbmZsKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbyB8IGdyb3VwICsgcGVlcl91c2UsXG4gICAgICAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGRpc3QgPSBcIm5lZ2JpblwiKSJ9
 </script>
 </div>
-<p><em>The data and the ZIP model <code>zip.fit</code> are loaded for every box. The model is <code>zeroinfl(drinks ~ off_campus + group | first_year + group)</code>. If the boxes don’t load, the <code>pscl</code> package may not be available in your browser. Copy the code into a local R session instead.</em></p>
+<p><em>The grey boxes are live R. The cannabis use data, the negative binomial model <code>nb_fit</code>, and the ZINB model <code>zinb_fit</code> from Practice 4.2 are loaded for every box. The ZINB is <code>zeroinfl(uses ~ group + peer_use + tobacco | group + peer_use, dist = "negbin")</code>. If the boxes don’t load, the <code>pscl</code> package may not be available in your browser. Copy the code into a local R session instead.</em></p>
+<p>In Practice 4.2 the ZINB did not beat the simpler negative binomial. Reading it closely is still useful. It shows what a two-part model looks like when one part has little to say, and how to tell.</p>
 <section id="step-1.-your-turn-odds-ratios-from-the-zero-part" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-your-turn-odds-ratios-from-the-zero-part">Step 1. Your turn, odds ratios from the zero part</h2>
-<p><code>coef()</code> takes a <code>model</code> argument that picks one part. Exponentiate the zero part’s coefficients to get odds ratios for being a structural zero.</p>
-<div class="cell" data-exercise="zero_or" data-caption="Odds ratios: who abstains?">
+<p><code>coef()</code> takes a <code>model</code> argument that picks one part. Exponentiate the zero part’s coefficients to get odds ratios for being a structural zero. The second line gives 95% confidence intervals for every coefficient in both parts.</p>
+<div class="cell" data-exercise="zero_or" data-caption="Odds ratios: who never uses?">
 <div>
 <div id="webr-2" class="exercise-cell">
 
 </div>
 <script type="webr-2-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvczogd2hvIGFic3RhaW5zPyIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiemVyb19vciJ9LCJjb2RlIjoiZXhwKGNvZWYoemlwLmZpdCwgbW9kZWwgPSBcIl9fX19fX1wiKSkifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvczogd2hvIG5ldmVyIHVzZXM/IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJ6ZXJvX29yIn0sImNvZGUiOiJleHAoY29lZih6aW5iX2ZpdCwgbW9kZWwgPSBcIl9fX19fX1wiKSlcbmV4cChjb25maW50KHppbmJfZml0KSkifQ==
 </script>
 </div>
 </div>
@@ -166,25 +167,26 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvczogd2hvIGFic3RhaW5zPyIsImVkaXQiOnRydWUs
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(zip.fit, <span class="at">model =</span> <span class="st">"zero"</span>))</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># first_yearTRUE about 17.9: much higher odds of abstaining</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># grouptreat about 0.81: no clear relation to abstaining</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(zinb_fit, <span class="at">model =</span> <span class="st">"zero"</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># grouptreat about 2.46, peer_useTRUE about 0.39</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">confint</span>(zinb_fit))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># zero_grouptreat about 0.12 to 48.8, zero_peer_useTRUE about 0.02 to 7.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>The first-year odds ratio, about 17.9, means first-year students have far higher odds of being structural non-drinkers. The treatment odds ratio, about 0.81, is close to 1, so treatment isn’t clearly related to who abstains.</p>
+<p>The point estimates look large, but the intervals run from far below 1 to far above it. An interval from 0.12 to 49 is consistent with almost any effect, so the zero part can’t say who belongs to an always-zero group. The intercept implies that only about 7% of control participants without peer use would be structural zeros, and even that is uncertain.</p>
 </section>
 <section id="step-2.-your-turn-rate-ratios-from-the-count-part" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-your-turn-rate-ratios-from-the-count-part">Step 2. Your turn, rate ratios from the count part</h2>
 <p>Now do the same for the count part.</p>
-<div class="cell" data-exercise="count_rr" data-caption="Rate ratios: how much do drinkers drink?">
+<div class="cell" data-exercise="count_rr" data-caption="Rate ratios: how often do people use?">
 <div>
 <div id="webr-3" class="exercise-cell">
 
 </div>
 <script type="webr-3-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvczogaG93IG11Y2ggZG8gZHJpbmtlcnMgZHJpbms/IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJjb3VudF9yciJ9LCJjb2RlIjoiZXhwKGNvZWYoemlwLmZpdCwgbW9kZWwgPSBcIl9fX19fX1wiKSkifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvczogaG93IG9mdGVuIGRvIHBlb3BsZSB1c2U/IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJjb3VudF9yciJ9LCJjb2RlIjoiZXhwKGNvZWYoemluYl9maXQsIG1vZGVsID0gXCJfX19fX19cIikpXG5cbiMgVGhlIG5lZ2F0aXZlIGJpbm9taWFsJ3MgcmF0ZSByYXRpb3MsIGZvciBjb21wYXJpc29uXG5leHAoY29lZihuYl9maXQpKSJ9
 </script>
 </div>
 </div>
@@ -219,25 +221,26 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvczogaG93IG11Y2ggZG8gZHJpbmtlcnMgZHJpbms/
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(zip.fit, <span class="at">model =</span> <span class="st">"count"</span>))</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># grouptreat about 0.37: about 63% fewer drinks among those at risk</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># off_campusTRUE about 1.63</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(zinb_fit, <span class="at">model =</span> <span class="st">"count"</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># grouptreat about 0.56, peer_useTRUE about 1.93, tobaccoTRUE about 1.71</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(nb_fit))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># grouptreat about 0.52, peer_useTRUE about 2.07, tobaccoTRUE about 1.71</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>The treatment rate ratio, about 0.37, means about 63% fewer drinks among students who drink at all. This effect applies to the at-risk group, not to the whole sample.</p>
+<p>The ZINB’s count part tells nearly the same story as the negative binomial. That is what you’d expect when the zero part is doing almost nothing.</p>
 </section>
 <section id="step-3.-your-turn-rebuild-the-overall-prediction" class="level2">
 <h2 class="anchored" data-anchor-id="step-3.-your-turn-rebuild-the-overall-prediction">Step 3. Your turn, rebuild the overall prediction</h2>
-<p><code>predict()</code> for a <code>zeroinfl</code> model has several types. <code>"zero"</code> gives π, the probability of being a structural zero. <code>"count"</code> gives μ, the expected count for someone at risk. <code>"response"</code> gives the overall expected count. Fill in the blanks for an upper-class student living on campus.</p>
+<p><code>predict()</code> for a <code>zeroinfl</code> model has several types. <code>"zero"</code> gives π, the probability of being a structural zero. <code>"count"</code> gives μ, the expected count for someone at risk. <code>"response"</code> gives the overall expected count. Fill in the blanks for a participant whose friends use cannabis and who does not use tobacco.</p>
 <div class="cell" data-exercise="profile_parts" data-caption="Pieces of the overall prediction">
 <div>
 <div id="webr-4" class="exercise-cell">
 
 </div>
 <script type="webr-4-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJQaWVjZXMgb2YgdGhlIG92ZXJhbGwgcHJlZGljdGlvbiIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoicHJvZmlsZV9wYXJ0cyJ9LCJjb2RlIjoicHJvZmlsZSA8LSBkYXRhLmZyYW1lKGdyb3VwID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSxcbiAgICAgICAgICAgICAgICAgICAgICBmaXJzdF95ZWFyID0gRkFMU0UsIG9mZl9jYW1wdXMgPSBGQUxTRSlcblxucF96ZXJvICA8LSBwcmVkaWN0KHppcC5maXQsIG5ld2RhdGEgPSBwcm9maWxlLCB0eXBlID0gXCJfX19fX19cIilcbm11ICAgICAgPC0gcHJlZGljdCh6aXAuZml0LCBuZXdkYXRhID0gcHJvZmlsZSwgdHlwZSA9IFwiX19fX19fXCIpXG5vdmVyYWxsIDwtIHByZWRpY3QoemlwLmZpdCwgbmV3ZGF0YSA9IHByb2ZpbGUsIHR5cGUgPSBcInJlc3BvbnNlXCIpXG5cbnJvdW5kKGNiaW5kKHBfemVybywgbXUsIGJ5X2hhbmQgPSAoMSAtIHBfemVybykgKiBtdSwgb3ZlcmFsbCksIDIpIn0=
+eyJhdHRyIjp7ImNhcHRpb24iOiJQaWVjZXMgb2YgdGhlIG92ZXJhbGwgcHJlZGljdGlvbiIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoicHJvZmlsZV9wYXJ0cyJ9LCJjb2RlIjoicHJvZmlsZSA8LSBkYXRhLmZyYW1lKGdyb3VwID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSxcbiAgICAgICAgICAgICAgICAgICAgICBwZWVyX3VzZSA9IFRSVUUsIHRvYmFjY28gPSBGQUxTRSlcblxucF96ZXJvICA8LSBwcmVkaWN0KHppbmJfZml0LCBuZXdkYXRhID0gcHJvZmlsZSwgdHlwZSA9IFwiX19fX19fXCIpXG5tdSAgICAgIDwtIHByZWRpY3QoemluYl9maXQsIG5ld2RhdGEgPSBwcm9maWxlLCB0eXBlID0gXCJfX19fX19cIilcbm92ZXJhbGwgPC0gcHJlZGljdCh6aW5iX2ZpdCwgbmV3ZGF0YSA9IHByb2ZpbGUsIHR5cGUgPSBcInJlc3BvbnNlXCIpXG5cbnJvdW5kKGNiaW5kKHBfemVybywgbXUsIGJ5X2hhbmQgPSAoMSAtIHBfemVybykgKiBtdSwgb3ZlcmFsbCksIDIpIn0=
 </script>
 </div>
 </div>
@@ -272,32 +275,34 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQaWVjZXMgb2YgdGhlIG92ZXJhbGwgcHJlZGljdGlvbiIsImVkaXQi
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p_zero  <span class="ot">&lt;-</span> <span class="fu">predict</span>(zip.fit, <span class="at">newdata =</span> profile, <span class="at">type =</span> <span class="st">"zero"</span>)   <span class="co"># about 0.22, 0.19</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mu      <span class="ot">&lt;-</span> <span class="fu">predict</span>(zip.fit, <span class="at">newdata =</span> profile, <span class="at">type =</span> <span class="st">"count"</span>)  <span class="co"># about 5.37, 1.99</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>overall <span class="ot">&lt;-</span> <span class="fu">predict</span>(zip.fit, <span class="at">newdata =</span> profile, <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(p_zero, mu, <span class="at">by_hand =</span> (<span class="dv">1</span> <span class="sc">-</span> p_zero) <span class="sc">*</span> mu, overall), <span class="dv">2</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># by_hand and overall match: about 4.18 for control and 1.61 for treatment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>profile <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">group =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"treat"</span>),</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                      <span class="at">peer_use =</span> <span class="cn">TRUE</span>, <span class="at">tobacco =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>p_zero  <span class="ot">&lt;-</span> <span class="fu">predict</span>(zinb_fit, <span class="at">newdata =</span> profile, <span class="at">type =</span> <span class="st">"zero"</span>)   <span class="co"># about 0.03, 0.07</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>mu      <span class="ot">&lt;-</span> <span class="fu">predict</span>(zinb_fit, <span class="at">newdata =</span> profile, <span class="at">type =</span> <span class="st">"count"</span>)  <span class="co"># about 6.15, 3.43</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>overall <span class="ot">&lt;-</span> <span class="fu">predict</span>(zinb_fit, <span class="at">newdata =</span> profile, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(p_zero, mu, <span class="at">by_hand =</span> (<span class="dv">1</span> <span class="sc">-</span> p_zero) <span class="sc">*</span> mu, overall), <span class="dv">2</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># by_hand and overall match, about 5.97 for control and 3.19 for treatment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
 <p>The last line puts the four columns side by side (<code>cbind()</code>) and rounds them to two decimals (<code>round()</code>), so you can compare the by-hand result with R’s.</p>
-<p>The by-hand column equals the overall prediction. Treatment barely moves π but cuts μ sharply, so nearly all of its effect runs through the count part.</p>
+<p>The by-hand column equals the overall prediction. Because π is tiny for both groups, the overall prediction is almost the same as μ. In Practice 3.3 the negative binomial predicted about 6.03 and 3.14 for this same profile.</p>
 </section>
-<section id="step-4-optional.-the-overall-effect-with-emmeans" class="level2">
-<h2 class="anchored" data-anchor-id="step-4-optional.-the-overall-effect-with-emmeans">Step 4 (optional). The overall effect with <code>emmeans</code></h2>
-<p>This box installs <code>emmeans</code> the first time you run it, which can take a minute. It averages the predictions over the other predictors and tests the difference between groups.</p>
-<div class="cell" data-exercise="emmeans_optional" data-caption="Overall predicted drinks by group">
+<section id="step-4.-the-overall-effect-with-emmeans" class="level2">
+<h2 class="anchored" data-anchor-id="step-4.-the-overall-effect-with-emmeans">Step 4. The overall effect with <code>emmeans</code></h2>
+<p><code>emmeans()</code> combines both parts and averages over the other predictors. Fill in the mode that combines both parts.</p>
+<div class="cell" data-exercise="overall_emmeans" data-caption="Overall predicted uses by group">
 <div>
 <div id="webr-5" class="exercise-cell">
 
 </div>
 <script type="webr-5-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyYWxsIHByZWRpY3RlZCBkcmlua3MgYnkgZ3JvdXAiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6ImVtbWVhbnNfb3B0aW9uYWwifSwiY29kZSI6IndlYnI6Omluc3RhbGwoXCJlbW1lYW5zXCIsIHF1aWV0ID0gVFJVRSlcbmxpYnJhcnkoZW1tZWFucylcbmVtbWVhbnMoemlwLmZpdCwgcGFpcndpc2UgfiBncm91cCwgbW9kZSA9IFwiX19fX19fXCIsIGluZmVyID0gVFJVRSkifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyYWxsIHByZWRpY3RlZCB1c2VzIGJ5IGdyb3VwIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJvdmVyYWxsX2VtbWVhbnMifSwiY29kZSI6ImVtbWVhbnMoemluYl9maXQsIHBhaXJ3aXNlIH4gZ3JvdXAsIG1vZGUgPSBcIl9fX19fX1wiLFxuICAgICAgICB3ZWlnaHRzID0gXCJwcm9wb3J0aW9uYWxcIiwgaW5mZXIgPSBUUlVFKSJ9
 </script>
 </div>
 </div>
-<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="emmeans_optional">
+<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="overall_emmeans">
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -315,7 +320,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyYWxsIHByZWRpY3RlZCBkcmlua3MgYnkgZ3JvdXAiLCJlZGl0
 </div>
 </div>
 </div>
-<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="emmeans_optional">
+<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="overall_emmeans">
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -328,14 +333,45 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyYWxsIHByZWRpY3RlZCBkcmlua3MgYnkgZ3JvdXAiLCJlZGl0
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">emmeans</span>(zip.fit, pairwise <span class="sc">~</span> group, <span class="at">mode =</span> <span class="st">"response"</span>, <span class="at">infer =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># control about 3.33, treatment about 1.32, difference about 2.0 drinks</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">emmeans</span>(zinb_fit, pairwise <span class="sc">~</span> group, <span class="at">mode =</span> <span class="st">"response"</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">weights =</span> <span class="st">"proportional"</span>, <span class="at">infer =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># control about 5.55, treatment about 2.91, difference about 2.64 uses</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</div>
+</div>
+</div>
+<p>The ZINB predicts about 2.6 fewer uses in the intervention group. The negative binomial in Practice 3.3 gave about 2.7. Two models with very different structures give the same answer, and the simpler one needs three fewer parameters to get there.</p>
+</section>
+<section id="after-the-exercise" class="level2">
+<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
+<p>Think these through before you move on.</p>
+<ol type="1">
+<li>When you multiplied (1 − π) by μ, did you get the same number as <code>type = "response"</code>? Why should you?</li>
+<li>In plain language, what does this model’s zero part tell you?</li>
+<li>The ZINB and the negative binomial gave nearly the same predicted counts. Which would you report, and why?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Yes. An at-risk person’s expected count is μ, and only a share (1 − π) of people are at risk, so the overall expected count is (1 − π) × μ. R’s <code>"response"</code> prediction uses the same formula.</li>
+<li>Very little. The intervals for its odds ratios are so wide that the data can’t identify who, if anyone, never uses.</li>
+<li>The negative binomial. It fits as well with fewer parameters, the zero part adds nothing, and the design gives no reason to expect people who never use.</li>
+</ol>
 </div>
 </div>
 </div>
 <script type="webr-data">
-eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC42LjAvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyIsInBzY2wiXSwicmVwb3MiOltdfSwicmVuZGVyX2RmIjoiZGVmYXVsdCJ9
+eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC42LjAvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyIsIk1BU1MiLCJwc2NsIiwiZW1tZWFucyJdLCJyZXBvcyI6W119LCJyZW5kZXJfZGYiOiJkZWZhdWx0In0=
 </script>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC01IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV81O1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItNSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzUgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici01LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgLy8gRGVmYXVsdCBleGVyY2lzZSBjb25maWd1cmF0aW9uXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKFxuICAgIHtcbiAgICAgIGlkOiBcIndlYnItNS1jb250ZW50c1wiLFxuICAgICAgZW52aXI6IGBleGVyY2lzZS1lbnYtJHtibG9jay5hdHRyLmV4ZXJjaXNlfWAsXG4gICAgICBlcnJvcjogZmFsc2UsXG4gICAgICBjYXB0aW9uOiAnRXhlcmNpc2UnLFxuICAgIH0sXG4gICAgYmxvY2suYXR0clxuICApO1xuXG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxudmlld29mIF93ZWJyX3ZhbHVlXzUgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzUsIHt9KTtcbl93ZWJyX2ZlZWRiYWNrXzUgPSB7XG4gIGNvbnN0IHsgV2ViUkdyYWRlciB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3QgZW1wdHlGZWVkYmFjayA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO1xuXG4gIGNvbnN0IGdyYWRlciA9IG5ldyBXZWJSR3JhZGVyKF93ZWJyX3ZhbHVlXzUuZXZhbHVhdG9yKTtcbiAgY29uc3QgZmVlZGJhY2sgPSBhd2FpdCBncmFkZXIuZ3JhZGVFeGVyY2lzZSgpO1xuICBpZiAoIWZlZWRiYWNrKSByZXR1cm4gZW1wdHlGZWVkYmFjaztcbiAgcmV0dXJuIGZlZWRiYWNrO1xufVxuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTQiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzQ7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici00IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfNCA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTQtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICAvLyBEZWZhdWx0IGV4ZXJjaXNlIGNvbmZpZ3VyYXRpb25cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oXG4gICAge1xuICAgICAgaWQ6IFwid2Vici00LWNvbnRlbnRzXCIsXG4gICAgICBlbnZpcjogYGV4ZXJjaXNlLWVudi0ke2Jsb2NrLmF0dHIuZXhlcmNpc2V9YCxcbiAgICAgIGVycm9yOiBmYWxzZSxcbiAgICAgIGNhcHRpb246ICdFeGVyY2lzZScsXG4gICAgfSxcbiAgICBibG9jay5hdHRyXG4gICk7XG5cbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG52aWV3b2YgX3dlYnJfdmFsdWVfNCA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfNCwge30pO1xuX3dlYnJfZmVlZGJhY2tfNCA9IHtcbiAgY29uc3QgeyBXZWJSR3JhZGVyIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBlbXB0eUZlZWRiYWNrID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7XG5cbiAgY29uc3QgZ3JhZGVyID0gbmV3IFdlYlJHcmFkZXIoX3dlYnJfdmFsdWVfNC5ldmFsdWF0b3IpO1xuICBjb25zdCBmZWVkYmFjayA9IGF3YWl0IGdyYWRlci5ncmFkZUV4ZXJjaXNlKCk7XG4gIGlmICghZmVlZGJhY2spIHJldHVybiBlbXB0eUZlZWRiYWNrO1xuICByZXR1cm4gZmVlZGJhY2s7XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMztcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTMiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8zID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMy1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIC8vIERlZmF1bHQgZXhlcmNpc2UgY29uZmlndXJhdGlvblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbihcbiAgICB7XG4gICAgICBpZDogXCJ3ZWJyLTMtY29udGVudHNcIixcbiAgICAgIGVudmlyOiBgZXhlcmNpc2UtZW52LSR7YmxvY2suYXR0ci5leGVyY2lzZX1gLFxuICAgICAgZXJyb3I6IGZhbHNlLFxuICAgICAgY2FwdGlvbjogJ0V4ZXJjaXNlJyxcbiAgICB9LFxuICAgIGJsb2NrLmF0dHJcbiAgKTtcblxuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbnZpZXdvZiBfd2Vicl92YWx1ZV8zID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl8zLCB7fSk7XG5fd2Vicl9mZWVkYmFja18zID0ge1xuICBjb25zdCB7IFdlYlJHcmFkZXIgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IGVtcHR5RmVlZGJhY2sgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTtcblxuICBjb25zdCBncmFkZXIgPSBuZXcgV2ViUkdyYWRlcihfd2Vicl92YWx1ZV8zLmV2YWx1YXRvcik7XG4gIGNvbnN0IGZlZWRiYWNrID0gYXdhaXQgZ3JhZGVyLmdyYWRlRXhlcmNpc2UoKTtcbiAgaWYgKCFmZWVkYmFjaykgcmV0dXJuIGVtcHR5RmVlZGJhY2s7XG4gIHJldHVybiBmZWVkYmFjaztcbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0yIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8yO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzIgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0yLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgLy8gRGVmYXVsdCBleGVyY2lzZSBjb25maWd1cmF0aW9uXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKFxuICAgIHtcbiAgICAgIGlkOiBcIndlYnItMi1jb250ZW50c1wiLFxuICAgICAgZW52aXI6IGBleGVyY2lzZS1lbnYtJHtibG9jay5hdHRyLmV4ZXJjaXNlfWAsXG4gICAgICBlcnJvcjogZmFsc2UsXG4gICAgICBjYXB0aW9uOiAnRXhlcmNpc2UnLFxuICAgIH0sXG4gICAgYmxvY2suYXR0clxuICApO1xuXG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxudmlld29mIF93ZWJyX3ZhbHVlXzIgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzIsIHt9KTtcbl93ZWJyX2ZlZWRiYWNrXzIgPSB7XG4gIGNvbnN0IHsgV2ViUkdyYWRlciB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3QgZW1wdHlGZWVkYmFjayA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO1xuXG4gIGNvbnN0IGdyYWRlciA9IG5ldyBXZWJSR3JhZGVyKF93ZWJyX3ZhbHVlXzIuZXZhbHVhdG9yKTtcbiAgY29uc3QgZmVlZGJhY2sgPSBhd2FpdCBncmFkZXIuZ3JhZGVFeGVyY2lzZSgpO1xuICBpZiAoIWZlZWRiYWNrKSByZXR1cm4gZW1wdHlGZWVkYmFjaztcbiAgcmV0dXJuIGZlZWRiYWNrO1xufVxuIn0seyJjZWxsTmFtZSI6IndlYnItcHJlbHVkZSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IndlYlJPanMgPSB7XG4gIGNvbnN0IHsgV2ViUiwgQ2hhbm5lbFR5cGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWUuV2ViUjtcbiAgY29uc3Qge1xuICAgIFdlYlJFdmFsdWF0b3IsXG4gICAgV2ViUkVudmlyb25tZW50TWFuYWdlcixcbiAgICBzZXR1cFIsXG4gICAgYjY0RGVjb2RlLFxuICAgIGNvbGxhcHNlUGF0aFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gd2ViUiBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICAvLyBJbml0aWFsaXNlIHdlYlIgYW5kIHNldHVwIGZvciBSIGNvZGUgZXZhbHVhdGlvblxuICBsZXQgd2ViUlByb21pc2UgPSAoYXN5bmMgKHdlYlIpID0+IHtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHdlYlJgO1xuICAgIGF3YWl0IHdlYlIuaW5pdCgpO1xuXG4gICAgLy8gSW5zdGFsbCBwcm92aWRlZCBsaXN0IG9mIHBhY2thZ2VzXG4gICAgLy8gRW5zdXJlIHdlYlIgZGVmYXVsdCByZXBvIGlzIGluY2x1ZGVkXG4gICAgZGF0YS5wYWNrYWdlcy5yZXBvcy5wdXNoKFwiaHR0cHM6Ly9yZXBvLnItd2FzbS5vcmdcIilcbiAgICBhd2FpdCBkYXRhLnBhY2thZ2VzLnBrZ3MubWFwKChwa2cpID0+ICgpID0+IHtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcGFja2FnZTogJHtwa2d9YDtcbiAgICAgIHJldHVybiB3ZWJSLmV2YWxSVm9pZChgXG4gICAgICAgIHdlYnI6Omluc3RhbGwocGtnLCByZXBvcyA9IHJlcG9zKVxuICAgICAgICBsaWJyYXJ5KHBrZywgY2hhcmFjdGVyLm9ubHkgPSBUUlVFKVxuICAgICAgYCwgeyBlbnY6IHtcbiAgICAgICAgcGtnOiBwa2csXG4gICAgICAgIHJlcG9zOiBkYXRhLnBhY2thZ2VzLnJlcG9zLFxuICAgICAgfX0pO1xuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgLy8gRG93bmxvYWQgYW5kIGluc3RhbGwgcmVzb3VyY2VzXG4gICAgYXdhaXQgZmlsZXMubWFwKChmaWxlKSA9PiBhc3luYyAoKSA9PiB7XG4gICAgICBjb25zdCBuYW1lID0gZmlsZS5zdWJzdHJpbmcoZmlsZS5sYXN0SW5kZXhPZignLycpICsgMSk7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHJlc291cmNlOiAke25hbWV9YDtcbiAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goZmlsZSk7XG4gICAgICBpZiAoIXJlc3BvbnNlLm9rKSB7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgQ2FuJ3QgZG93bmxvYWQgXFxgJHtmaWxlfVxcYC4gRXJyb3IgJHtyZXNwb25zZS5zdGF0dXN9OiBcIiR7cmVzcG9uc2Uuc3RhdHVzVGV4dH1cIi5gKTtcbiAgICAgIH1cbiAgICAgIGNvbnN0IGRhdGEgPSBhd2FpdCByZXNwb25zZS5hcnJheUJ1ZmZlcigpO1xuXG4gICAgICAvLyBTdG9yZSBVUkxzIGluIHRoZSBjd2Qgd2l0aG91dCBhbnkgc3ViZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgaWYgKGZpbGUuaW5jbHVkZXMoXCI6Ly9cIikpIHtcbiAgICAgICAgZmlsZSA9IG5hbWU7XG4gICAgICB9XG5cbiAgICAgIC8vIENvbGxhcHNlIGhpZ2hlciBkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBmaWxlID0gY29sbGFwc2VQYXRoKGZpbGUpO1xuXG4gICAgICAvLyBDcmVhdGUgZGlyZWN0b3J5IHRyZWUsIGlnbm9yaW5nIFwiZGlyZWN0b3J5IGV4aXN0c1wiIFZGUyBlcnJvcnNcbiAgICAgIGNvbnN0IHBhcnRzID0gZmlsZS5zcGxpdCgnLycpLnNsaWNlKDAsIC0xKTtcbiAgICAgIGxldCBwYXRoID0gJyc7XG4gICAgICB3aGlsZSAocGFydHMubGVuZ3RoID4gMCkge1xuICAgICAgICBwYXRoICs9IHBhcnRzLnNoaWZ0KCkgKyAnLyc7XG4gICAgICAgIGNvbnN0IGFuYWx5c2lzID0gYXdhaXQgd2ViUi5GUy5hbmFseXplUGF0aChwYXRoKTtcbiAgICAgICAgaWYgKCFhbmFseXNpcy5leGlzdHMpIHtcbiAgICAgICAgICB0cnkge1xuICAgICAgICAgICAgYXdhaXQgd2ViUi5GUy5ta2RpcihwYXRoKTtcbiAgICAgICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYEZpbGVzeXN0ZW0gRXJyb3I6IFwiJHtlLm1lc3NhZ2V9XCIuYCk7XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG5cbiAgICAgIC8vIFdyaXRlIHRoaXMgZmlsZSB0byB0aGUgVkZTXG4gICAgICByZXR1cm4gYXdhaXQgd2ViUi5GUy53cml0ZUZpbGUoZmlsZSwgbmV3IFVpbnQ4QXJyYXkoZGF0YSkpO1xuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbnN0YWxsaW5nIHdlYlIgc2hpbXNgO1xuICAgIGF3YWl0IHdlYlIuZXZhbFJWb2lkKGB3ZWJyOjpzaGltX2luc3RhbGwoKWApO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBXZWJSIGVudmlyb25tZW50IHNldHVwYDtcbiAgICBhd2FpdCBzZXR1cFIod2ViUiwgZGF0YSk7XG5cbiAgICBzdGF0dXNUZXh0LnJlbW92ZSgpO1xuICAgIGlmIChzdGF0dXNDb250YWluZXIuY2hpbGRyZW4ubGVuZ3RoID09IDApIHtcbiAgICAgIHN0YXR1c0NvbnRhaW5lci5wYXJlbnROb2RlLnJlbW92ZSgpO1xuICAgIH1cbiAgICByZXR1cm4gd2ViUjtcbiAgfSkobmV3IFdlYlIoZGF0YS5vcHRpb25zKSk7XG5cbiAgLy8gS2VlcCB0cmFjayBvZiBpbml0aWFsIE9KUyBibG9jayByZW5kZXJcbiAgY29uc3QgcmVuZGVyZWRPanMgPSB7fTtcblxuICBjb25zdCBwcm9jZXNzID0gYXN5bmMgKGNvbnRleHQsIGlucHV0cykgPT4ge1xuICAgIGNvbnN0IHdlYlIgPSBhd2FpdCB3ZWJSUHJvbWlzZTtcbiAgICBjb25zdCBldmFsdWF0b3IgPSBuZXcgV2ViUkV2YWx1YXRvcih3ZWJSLCBjb250ZXh0KVxuICAgIGF3YWl0IGV2YWx1YXRvci5wcm9jZXNzKGlucHV0cyk7XG4gICAgcmV0dXJuIGV2YWx1YXRvci5jb250YWluZXI7XG4gIH1cblxuICByZXR1cm4ge1xuICAgIHByb2Nlc3MsXG4gICAgd2ViUlByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gIH07XG59XG4ifV19

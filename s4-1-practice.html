@@ -107,44 +107,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="cell" data-setup="true" data-exercise="[&quot;share_zero&quot;,&quot;zero_by_fy&quot;,&quot;pois_zeros&quot;,&quot;zi_check&quot;]">
+<div class="cell" data-setup="true" data-exercise="[&quot;share_zero&quot;,&quot;zero_by_peer&quot;,&quot;pois_zeros&quot;,&quot;zi_check&quot;]">
 <script type="exercise-setup-share_zero-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X2Z5IiwicG9pc196ZXJvcyIsInppX2NoZWNrIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpOyBsaWJyYXJ5KE1BU1MpOyBsaWJyYXJ5KHBlcmZvcm1hbmNlKVxuaWYgKCFleGlzdHMoXCJkcmlua3MyXCIpKSB7XG4gIGRyaW5rczIgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2RyaW5rczIuY3N2XCIpXG4gIGRyaW5rczIkZ3JvdXAgPC0gZmFjdG9yKGRyaW5rczIkZ3JvdXAsIGxldmVscyA9IGMoXCJjb250cm9sXCIsIFwidHJlYXRcIikpXG59XG5maXQzICAgPC0gZ2xtKGRyaW5rcyB+IGdyb3VwICsgZmlyc3RfeWVhciArIG9mZl9jYW1wdXMsIGRhdGEgPSBkcmlua3MyLCBmYW1pbHkgPSBwb2lzc29uKVxubmIuZml0IDwtIGdsbS5uYihkcmlua3MgfiBncm91cCArIGZpcnN0X3llYXIgKyBvZmZfY2FtcHVzLCBkYXRhID0gZHJpbmtzMikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X3BlZXIiLCJwb2lzX3plcm9zIiwiemlfY2hlY2siXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShnZ3Bsb3QyKTsgbGlicmFyeShnZ3RoZW1lcyk7IGxpYnJhcnkoTUFTUyk7IGxpYnJhcnkocGVyZm9ybWFuY2UpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxucG9pc19maXQgPC0gZ2xtKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzLCBmYW1pbHkgPSBwb2lzc29uKVxubmJfZml0ICAgPC0gZ2xtLm5iKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzKSJ9
 </script>
-<script type="exercise-setup-zero_by_fy-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X2Z5IiwicG9pc196ZXJvcyIsInppX2NoZWNrIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpOyBsaWJyYXJ5KE1BU1MpOyBsaWJyYXJ5KHBlcmZvcm1hbmNlKVxuaWYgKCFleGlzdHMoXCJkcmlua3MyXCIpKSB7XG4gIGRyaW5rczIgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2RyaW5rczIuY3N2XCIpXG4gIGRyaW5rczIkZ3JvdXAgPC0gZmFjdG9yKGRyaW5rczIkZ3JvdXAsIGxldmVscyA9IGMoXCJjb250cm9sXCIsIFwidHJlYXRcIikpXG59XG5maXQzICAgPC0gZ2xtKGRyaW5rcyB+IGdyb3VwICsgZmlyc3RfeWVhciArIG9mZl9jYW1wdXMsIGRhdGEgPSBkcmlua3MyLCBmYW1pbHkgPSBwb2lzc29uKVxubmIuZml0IDwtIGdsbS5uYihkcmlua3MgfiBncm91cCArIGZpcnN0X3llYXIgKyBvZmZfY2FtcHVzLCBkYXRhID0gZHJpbmtzMikifQ==
+<script type="exercise-setup-zero_by_peer-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X3BlZXIiLCJwb2lzX3plcm9zIiwiemlfY2hlY2siXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShnZ3Bsb3QyKTsgbGlicmFyeShnZ3RoZW1lcyk7IGxpYnJhcnkoTUFTUyk7IGxpYnJhcnkocGVyZm9ybWFuY2UpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxucG9pc19maXQgPC0gZ2xtKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzLCBmYW1pbHkgPSBwb2lzc29uKVxubmJfZml0ICAgPC0gZ2xtLm5iKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzKSJ9
 </script>
 <script type="exercise-setup-pois_zeros-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X2Z5IiwicG9pc196ZXJvcyIsInppX2NoZWNrIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpOyBsaWJyYXJ5KE1BU1MpOyBsaWJyYXJ5KHBlcmZvcm1hbmNlKVxuaWYgKCFleGlzdHMoXCJkcmlua3MyXCIpKSB7XG4gIGRyaW5rczIgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2RyaW5rczIuY3N2XCIpXG4gIGRyaW5rczIkZ3JvdXAgPC0gZmFjdG9yKGRyaW5rczIkZ3JvdXAsIGxldmVscyA9IGMoXCJjb250cm9sXCIsIFwidHJlYXRcIikpXG59XG5maXQzICAgPC0gZ2xtKGRyaW5rcyB+IGdyb3VwICsgZmlyc3RfeWVhciArIG9mZl9jYW1wdXMsIGRhdGEgPSBkcmlua3MyLCBmYW1pbHkgPSBwb2lzc29uKVxubmIuZml0IDwtIGdsbS5uYihkcmlua3MgfiBncm91cCArIGZpcnN0X3llYXIgKyBvZmZfY2FtcHVzLCBkYXRhID0gZHJpbmtzMikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X3BlZXIiLCJwb2lzX3plcm9zIiwiemlfY2hlY2siXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShnZ3Bsb3QyKTsgbGlicmFyeShnZ3RoZW1lcyk7IGxpYnJhcnkoTUFTUyk7IGxpYnJhcnkocGVyZm9ybWFuY2UpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxucG9pc19maXQgPC0gZ2xtKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzLCBmYW1pbHkgPSBwb2lzc29uKVxubmJfZml0ICAgPC0gZ2xtLm5iKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzKSJ9
 </script>
 <script type="exercise-setup-zi_check-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X2Z5IiwicG9pc196ZXJvcyIsInppX2NoZWNrIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpOyBsaWJyYXJ5KE1BU1MpOyBsaWJyYXJ5KHBlcmZvcm1hbmNlKVxuaWYgKCFleGlzdHMoXCJkcmlua3MyXCIpKSB7XG4gIGRyaW5rczIgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2RyaW5rczIuY3N2XCIpXG4gIGRyaW5rczIkZ3JvdXAgPC0gZmFjdG9yKGRyaW5rczIkZ3JvdXAsIGxldmVscyA9IGMoXCJjb250cm9sXCIsIFwidHJlYXRcIikpXG59XG5maXQzICAgPC0gZ2xtKGRyaW5rcyB+IGdyb3VwICsgZmlyc3RfeWVhciArIG9mZl9jYW1wdXMsIGRhdGEgPSBkcmlua3MyLCBmYW1pbHkgPSBwb2lzc29uKVxubmIuZml0IDwtIGdsbS5uYihkcmlua3MgfiBncm91cCArIGZpcnN0X3llYXIgKyBvZmZfY2FtcHVzLCBkYXRhID0gZHJpbmtzMikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6ZXJvX2J5X3BlZXIiLCJwb2lzX3plcm9zIiwiemlfY2hlY2siXSwic2V0dXAiOnRydWV9LCJjb2RlIjoibGlicmFyeShnZ3Bsb3QyKTsgbGlicmFyeShnZ3RoZW1lcyk7IGxpYnJhcnkoTUFTUyk7IGxpYnJhcnkocGVyZm9ybWFuY2UpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxucG9pc19maXQgPC0gZ2xtKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzLCBmYW1pbHkgPSBwb2lzc29uKVxubmJfZml0ICAgPC0gZ2xtLm5iKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbywgZGF0YSA9IGNhbm5hYmlzKSJ9
 </script>
 </div>
-<p><em>The data, the Poisson model <code>fit3</code>, and the negative binomial model <code>nb.fit</code> are loaded for every box.</em></p>
+<p><em>The grey boxes are live R. The cannabis use data, the Poisson model <code>pois_fit</code>, and the negative binomial model <code>nb_fit</code> are loaded for every box.</em></p>
 <section id="step-1.-see-the-spike-at-zero" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-see-the-spike-at-zero">Step 1. See the spike at zero</h2>
-<div class="cell" data-autorun="true" data-caption="Distribution of drinks">
+<div class="cell" data-autorun="true" data-caption="Distribution of cannabis use">
 <div>
 <div id="webr-2" class="exercise-cell">
 
 </div>
 <script type="webr-2-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJEaXN0cmlidXRpb24gb2YgZHJpbmtzIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZX0sImNvZGUiOiJsaWJyYXJ5KGdncGxvdDIpOyBsaWJyYXJ5KGdndGhlbWVzKVxuZHJpbmtzMiA8LSByZWFkLmNzdihcImh0dHBzOi8vbHVuaW5naGFtLWxhYi5naXRodWIuaW8vd2Vici1tb2R1bGVzL2RhdGEvZHJpbmtzMi5jc3ZcIilcbmRyaW5rczIkZ3JvdXAgPC0gZmFjdG9yKGRyaW5rczIkZ3JvdXAsIGxldmVscyA9IGMoXCJjb250cm9sXCIsIFwidHJlYXRcIikpXG5cbmdncGxvdChkcmlua3MyLCBhZXMoeCA9IGRyaW5rcykpICtcbiAgZ2VvbV9iYXIoKSArXG4gIGxhYnMoeCA9IFwiV2Vla2VuZCBkcmlua3NcIiwgeSA9IFwiTnVtYmVyIG9mIHN0dWRlbnRzXCIsXG4gICAgICAgdGl0bGUgPSBcIk5vdGUgdGhlIHRhbGwgYmFyIGF0IHplcm9cIikgK1xuICB0aGVtZV9jbGVhbihiYXNlX3NpemUgPSAxMikifQ==
+eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJEaXN0cmlidXRpb24gb2YgY2FubmFiaXMgdXNlIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZX0sImNvZGUiOiJsaWJyYXJ5KGdncGxvdDIpOyBsaWJyYXJ5KGdndGhlbWVzKVxuY2FubmFiaXMgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2Nhbm5hYmlzLmNzdlwiKVxuY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxuXG5nZ3Bsb3QoY2FubmFiaXMsIGFlcyh4ID0gdXNlcykpICtcbiAgZ2VvbV9iYXIoKSArXG4gIGxhYnMoeCA9IFwiT2NjYXNpb25zIG9mIHVzZSwgcGFzdCAzMCBkYXlzXCIsIHkgPSBcIk51bWJlciBvZiBwYXJ0aWNpcGFudHNcIixcbiAgICAgICB0aXRsZSA9IFwiTm90ZSB0aGUgdGFsbCBiYXIgYXQgemVyb1wiKSArXG4gIHRoZW1lX2NsZWFuKGJhc2Vfc2l6ZSA9IDEyKSJ9
 </script>
 </div>
 </div>
 </section>
 <section id="step-2.-your-turn-the-share-of-zeros" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-your-turn-the-share-of-zeros">Step 2. Your turn, the share of zeros</h2>
-<p><code>drinks2$drinks == 0</code> is <code>TRUE</code> for every zero. Because R treats <code>TRUE</code> as 1, the <code>mean()</code> of that comparison is the proportion of zeros. Fill in the blank.</p>
+<p><code>cannabis$uses == 0</code> is <code>TRUE</code> for every zero. Because R treats <code>TRUE</code> as 1, the <code>mean()</code> of that comparison is the proportion of zeros. Fill in the blank.</p>
 <div class="cell" data-exercise="share_zero" data-caption="Proportion of zeros">
 <div>
 <div id="webr-3" class="exercise-cell">
 
 </div>
 <script type="webr-3-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJQcm9wb3J0aW9uIG9mIHplcm9zIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJzaGFyZV96ZXJvIn0sImNvZGUiOiJfX19fX18oZHJpbmtzMiRkcmlua3MgPT0gMClcbnN1bShkcmlua3MyJGRyaW5rcyA9PSAwKSJ9
+eyJhdHRyIjp7ImNhcHRpb24iOiJQcm9wb3J0aW9uIG9mIHplcm9zIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJzaGFyZV96ZXJvIn0sImNvZGUiOiJfX19fX18oY2FubmFiaXMkdXNlcyA9PSAwKVxuc3VtKGNhbm5hYmlzJHVzZXMgPT0gMCkifQ==
 </script>
 </div>
 </div>
@@ -179,27 +179,27 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcm9wb3J0aW9uIG9mIHplcm9zIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(drinks2<span class="sc">$</span>drinks <span class="sc">==</span> <span class="dv">0</span>)   <span class="co"># about 0.43</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(drinks2<span class="sc">$</span>drinks <span class="sc">==</span> <span class="dv">0</span>)    <span class="co"># 37 zeros</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(cannabis<span class="sc">$</span>uses <span class="sc">==</span> <span class="dv">0</span>)   <span class="co"># 0.28</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(cannabis<span class="sc">$</span>uses <span class="sc">==</span> <span class="dv">0</span>)    <span class="co"># 56 zeros</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section id="step-3.-your-turn-zeros-by-first-year-status" class="level2">
-<h2 class="anchored" data-anchor-id="step-3.-your-turn-zeros-by-first-year-status">Step 3. Your turn, zeros by first-year status</h2>
-<p>Find the proportion of zeros separately for first-year and upper-class students.</p>
-<div class="cell" data-exercise="zero_by_fy" data-caption="Zeros by first-year status">
+<section id="step-3.-your-turn-zeros-by-peer-use" class="level2">
+<h2 class="anchored" data-anchor-id="step-3.-your-turn-zeros-by-peer-use">Step 3. Your turn, zeros by peer use</h2>
+<p>Find the proportion of zeros separately for participants with and without friends who use cannabis.</p>
+<div class="cell" data-exercise="zero_by_peer" data-caption="Zeros by peer use">
 <div>
 <div id="webr-4" class="exercise-cell">
 
 </div>
 <script type="webr-4-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBmaXJzdC15ZWFyIHN0YXR1cyIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiemVyb19ieV9meSJ9LCJjb2RlIjoidGFwcGx5KGRyaW5rczIkZHJpbmtzID09IDAsIGRyaW5rczIkX19fX19fLCBtZWFuKSJ9
+eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBwZWVyIHVzZSIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiemVyb19ieV9wZWVyIn0sImNvZGUiOiJ0YXBwbHkoY2FubmFiaXMkdXNlcyA9PSAwLCBjYW5uYWJpcyRfX19fX18sIG1lYW4pIn0=
 </script>
 </div>
 </div>
-<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="zero_by_fy">
+<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="zero_by_peer">
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -212,12 +212,12 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBmaXJzdC15ZWFyIHN0YXR1cyIsImVkaXQiOnRydWUs
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>The grouping variable is <code>first_year</code>.</p>
+<p>The grouping variable is <code>peer_use</code>.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="zero_by_fy">
+<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="zero_by_peer">
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -230,23 +230,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBmaXJzdC15ZWFyIHN0YXR1cyIsImVkaXQiOnRydWUs
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(drinks2<span class="sc">$</span>drinks <span class="sc">==</span> <span class="dv">0</span>, drinks2<span class="sc">$</span>first_year, mean)  <span class="co"># about 0.27 and 0.83</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(cannabis<span class="sc">$</span>uses <span class="sc">==</span> <span class="dv">0</span>, cannabis<span class="sc">$</span>peer_use, mean)  <span class="co"># about 0.37 and 0.20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>About 83% of first-year students reported zero drinks, compared with about 27% of upper-class students. If structural zeros exist here, first-years are a likely source.</p>
+<p>About 37% of participants without peer use reported no use this month, compared with about 20% of those whose friends use. That difference alone doesn’t reveal structural zeros. People who use less often are also more likely to have an off month by chance.</p>
 </section>
 <section id="step-4.-your-turn-how-many-zeros-does-the-poisson-expect" class="level2">
 <h2 class="anchored" data-anchor-id="step-4.-your-turn-how-many-zeros-does-the-poisson-expect">Step 4. Your turn, how many zeros does the Poisson expect?</h2>
-<p>For each student, <code>fitted(fit3)</code> gives the Poisson model’s predicted mean, and <code>dpois(0, ...)</code> gives the probability of a zero at that mean. Adding those probabilities gives the number of zeros the model expects.</p>
+<p>For each participant, <code>fitted(pois_fit)</code> gives the Poisson model’s predicted mean, and <code>dpois(0, ...)</code> gives the probability of a zero at that mean. Adding those probabilities gives the number of zeros the model expects.</p>
 <div class="cell" data-exercise="pois_zeros" data-caption="Expected zeros under the Poisson">
 <div>
 <div id="webr-5" class="exercise-cell">
 
 </div>
 <script type="webr-5-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoicG9pc196ZXJvcyJ9LCJjb2RlIjoic3VtKGRwb2lzKF9fX19fXywgZml0dGVkKGZpdDMpKSkifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoicG9pc196ZXJvcyJ9LCJjb2RlIjoic3VtKGRwb2lzKF9fX19fXywgZml0dGVkKHBvaXNfZml0KSkpIn0=
 </script>
 </div>
 </div>
@@ -281,12 +281,12 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQi
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">dpois</span>(<span class="dv">0</span>, <span class="fu">fitted</span>(fit3)))   <span class="co"># about 23, versus 37 observed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">dpois</span>(<span class="dv">0</span>, <span class="fu">fitted</span>(pois_fit)))   <span class="co"># about 11, versus 56 observed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>The Poisson model expects about 23 zeros, but 37 were observed.</p>
+<p>The Poisson model expects about 11 zeros, but 56 were observed. That is a much bigger gap than in the reading.</p>
 </section>
 <section id="step-5.-the-same-check-with-performance" class="level2">
 <h2 class="anchored" data-anchor-id="step-5.-the-same-check-with-performance">Step 5. The same check with <code>performance</code></h2>
@@ -297,11 +297,50 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQi
 
 </div>
 <script type="webr-6-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvLWluZmxhdGlvbiBjaGVja3MiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InppX2NoZWNrIn0sImNvZGUiOiJjaGVja196ZXJvaW5mbGF0aW9uKGZpdDMpXG5jaGVja196ZXJvaW5mbGF0aW9uKG5iLmZpdCkifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvLWluZmxhdGlvbiBjaGVja3MiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InppX2NoZWNrIn0sImNvZGUiOiJjaGVja196ZXJvaW5mbGF0aW9uKHBvaXNfZml0KVxuY2hlY2tfemVyb2luZmxhdGlvbihuYl9maXQpIn0=
 </script>
 </div>
 </div>
-<p>The ratio line compares predicted with observed zeros, and a value near 1 is what you want. The Poisson’s ratio is 0.62 and the negative binomial’s is 0.89. The negative binomial comes much closer because its extra variance puts more probability at zero. Both are still flagged, but a flag from this function is a prompt to think about structural zeros, not proof that they exist.</p>
+<p>The Poisson’s ratio of predicted to observed zeros is 0.20, and it is flagged. The negative binomial predicts 55 zeros against 56 observed, a ratio of 0.98, and it is not flagged.</p>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>What to notice.</strong> The Poisson’s missing zeros were a symptom of overdispersion, not evidence of a separate always-zero group. Once the negative binomial allows for extra variation, it accounts for the zeros. That fits the design, since everyone in this sample used cannabis in the past year. Compare the reading’s drinking data, where even the negative binomial fell short and some students plausibly never drink.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="after-the-exercise" class="level2">
+<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
+<p>Think these through before you move on.</p>
+<ol type="1">
+<li>Which participants contribute more of the zeros? Does that, by itself, point to structural zeros?</li>
+<li>Why does the negative binomial predict more zeros than the Poisson?</li>
+<li>Name an outcome from your own research where structural zeros are plausible, and one where they are not.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Participants without friends who use. By itself that doesn’t point to structural zeros, because a lower expected count also makes a zero more likely by chance. The design, in which everyone is a past-year user, argues against an always-zero group.</li>
+<li>Its extra variance spreads probability toward both tails, including zero. At the same mean, a more dispersed count is more likely to be zero.</li>
+<li>Answers will vary. Days of alcohol use in a general population sample may include lifetime abstainers (structural zeros). Cigarettes smoked in a sample of current daily smokers should not.</li>
+</ol>
+</div>
+</div>
+</div>
 <script type="webr-data">
 eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC42LjAvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyIsImdncGxvdDIiLCJnZ3RoZW1lcyIsIk1BU1MiLCJwZXJmb3JtYW5jZSJdLCJyZXBvcyI6W119LCJyZW5kZXJfZGYiOiJkZWZhdWx0In0=
 </script>

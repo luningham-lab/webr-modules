@@ -107,44 +107,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="cell" data-setup="true" data-exercise="[&quot;detect_demo&quot;,&quot;dispersion_check&quot;]">
+<div class="cell" data-setup="true" data-exercise="[&quot;fit_poisson&quot;,&quot;detect_demo&quot;,&quot;dispersion_check&quot;]">
+<script type="exercise-setup-fit_poisson-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImZpdF9wb2lzc29uIiwiZGV0ZWN0X2RlbW8iLCJkaXNwZXJzaW9uX2NoZWNrIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkocGVyZm9ybWFuY2UpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxucG9pc19maXQgPC0gZ2xtKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbyxcbiAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGZhbWlseSA9IHBvaXNzb24pIn0=
+</script>
 <script type="exercise-setup-detect_demo-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImRldGVjdF9kZW1vIiwiZGlzcGVyc2lvbl9jaGVjayJdLCJzZXR1cCI6dHJ1ZX0sImNvZGUiOiJsaWJyYXJ5KHBlcmZvcm1hbmNlKVxuaWYgKCFleGlzdHMoXCJkcmlua3MyXCIpKSB7XG4gIGRyaW5rczIgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2RyaW5rczIuY3N2XCIpXG4gIGRyaW5rczIkZ3JvdXAgPC0gZmFjdG9yKGRyaW5rczIkZ3JvdXAsIGxldmVscyA9IGMoXCJjb250cm9sXCIsIFwidHJlYXRcIikpXG59XG5maXQzIDwtIGdsbShkcmlua3MgfiBncm91cCArIGZpcnN0X3llYXIgKyBvZmZfY2FtcHVzLFxuICAgICAgICAgICAgZGF0YSA9IGRyaW5rczIsIGZhbWlseSA9IHBvaXNzb24pIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImZpdF9wb2lzc29uIiwiZGV0ZWN0X2RlbW8iLCJkaXNwZXJzaW9uX2NoZWNrIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkocGVyZm9ybWFuY2UpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxucG9pc19maXQgPC0gZ2xtKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbyxcbiAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGZhbWlseSA9IHBvaXNzb24pIn0=
 </script>
 <script type="exercise-setup-dispersion_check-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImRldGVjdF9kZW1vIiwiZGlzcGVyc2lvbl9jaGVjayJdLCJzZXR1cCI6dHJ1ZX0sImNvZGUiOiJsaWJyYXJ5KHBlcmZvcm1hbmNlKVxuaWYgKCFleGlzdHMoXCJkcmlua3MyXCIpKSB7XG4gIGRyaW5rczIgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2RyaW5rczIuY3N2XCIpXG4gIGRyaW5rczIkZ3JvdXAgPC0gZmFjdG9yKGRyaW5rczIkZ3JvdXAsIGxldmVscyA9IGMoXCJjb250cm9sXCIsIFwidHJlYXRcIikpXG59XG5maXQzIDwtIGdsbShkcmlua3MgfiBncm91cCArIGZpcnN0X3llYXIgKyBvZmZfY2FtcHVzLFxuICAgICAgICAgICAgZGF0YSA9IGRyaW5rczIsIGZhbWlseSA9IHBvaXNzb24pIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImZpdF9wb2lzc29uIiwiZGV0ZWN0X2RlbW8iLCJkaXNwZXJzaW9uX2NoZWNrIl0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkocGVyZm9ybWFuY2UpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufVxucG9pc19maXQgPC0gZ2xtKHVzZXMgfiBncm91cCArIHBlZXJfdXNlICsgdG9iYWNjbyxcbiAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGZhbWlseSA9IHBvaXNzb24pIn0=
 </script>
 </div>
-<p><em>The data and the Poisson model <code>fit3</code> are loaded for every box. <code>fit3</code> models <code>drinks</code> using <code>group</code>, <code>first_year</code>, and <code>off_campus</code>.</em></p>
-<section id="step-1.-the-formal-test" class="level2">
-<h2 class="anchored" data-anchor-id="step-1.-the-formal-test">Step 1. The formal test</h2>
-<p><code>check_overdispersion()</code> from the <code>performance</code> package compares the observed variance with what the Poisson model expects.</p>
-<div class="cell" data-exercise="detect_demo" data-caption="Overdispersion test">
+<p><em>The grey boxes are live R. This page uses the cannabis use data from Practice 3.1, which load for every box. A Poisson model with all three predictors is also loaded as <code>pois_fit</code>, so each box works even if you skip a step.</em></p>
+<section id="step-0.-fit-the-poisson-model" class="level2">
+<h2 class="anchored" data-anchor-id="step-0.-fit-the-poisson-model">Step 0. Fit the Poisson model</h2>
+<p>Before checking for overdispersion, fit a Poisson model. Fill in the blanks to model <code>uses</code> using <code>group</code>, <code>peer_use</code>, and <code>tobacco</code>, then look at the summary. Near the bottom, find the residual deviance and its degrees of freedom. You will use them in Step 2.</p>
+<div class="cell" data-exercise="fit_poisson" data-caption="Fit the Poisson model">
 <div>
 <div id="webr-2" class="exercise-cell">
 
 </div>
 <script type="webr-2-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyZGlzcGVyc2lvbiB0ZXN0IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJkZXRlY3RfZGVtbyJ9LCJjb2RlIjoiY2hlY2tfb3ZlcmRpc3BlcnNpb24oZml0MykifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgdGhlIFBvaXNzb24gbW9kZWwiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6ImZpdF9wb2lzc29uIn0sImNvZGUiOiJwb2lzX2ZpdCA8LSBnbG0odXNlcyB+IF9fX19fXyArIF9fX19fXyArIF9fX19fXyxcbiAgICAgICAgICAgICAgICBkYXRhID0gY2FubmFiaXMsIGZhbWlseSA9IF9fX19fXylcblxuc3VtbWFyeShwb2lzX2ZpdCkifQ==
 </script>
 </div>
 </div>
-<p>A dispersion ratio well above 1, with a small p-value, confirms overdispersion.</p>
-</section>
-<section id="step-2.-your-turn-the-ratios-by-hand" class="level2">
-<h2 class="anchored" data-anchor-id="step-2.-your-turn-the-ratios-by-hand">Step 2. Your turn, the ratios by hand</h2>
-<p>The residual deviance divided by its degrees of freedom should be near 1 if the Poisson model fits. Fill in the blanks to compute it. The second line computes the Pearson version, which is what <code>check_overdispersion()</code> reports.</p>
-<div class="cell" data-exercise="dispersion_check" data-caption="Dispersion ratios by hand">
-<div>
-<div id="webr-3" class="exercise-cell">
-
-</div>
-<script type="webr-3-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJEaXNwZXJzaW9uIHJhdGlvcyBieSBoYW5kIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJkaXNwZXJzaW9uX2NoZWNrIn0sImNvZGUiOiJkZXZpYW5jZShmaXQzKSAvIF9fX19fXyhmaXQzKVxuXG5zdW0ocmVzaWR1YWxzKGZpdDMsIHR5cGUgPSBcIl9fX19fX1wiKV4yKSAvIGRmLnJlc2lkdWFsKGZpdDMpIn0=
-</script>
-</div>
-</div>
-<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="dispersion_check">
+<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="fit_poisson">
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -157,12 +145,12 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEaXNwZXJzaW9uIHJhdGlvcyBieSBoYW5kIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>The degrees of freedom come from <code>df.residual()</code>. The residual type is <code>"pearson"</code>.</p>
+<p>The three predictors are <code>group</code>, <code>peer_use</code>, and <code>tobacco</code>. The family is <code>poisson</code>, without quotes.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="dispersion_check">
+<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="fit_poisson">
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -175,22 +163,106 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEaXNwZXJzaW9uIHJhdGlvcyBieSBoYW5kIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">deviance</span>(fit3) <span class="sc">/</span> <span class="fu">df.residual</span>(fit3)                              <span class="co"># about 2.56</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">residuals</span>(fit3, <span class="at">type =</span> <span class="st">"pearson"</span>)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">df.residual</span>(fit3)    <span class="co"># about 2.99</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pois_fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(uses <span class="sc">~</span> group <span class="sc">+</span> peer_use <span class="sc">+</span> tobacco,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> cannabis, <span class="at">family =</span> poisson)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pois_fit)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Residual deviance: about 1070.9 on 196 degrees of freedom</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>Both ratios are well above 1. They differ (about 2.56 and 2.99) because they measure the leftover variation in slightly different ways. The Pearson version is the one <code>check_overdispersion()</code> tests, so that is the number to report.</p>
-<p>You can also find the residual deviance and its degrees of freedom near the bottom of <code>summary(fit3)</code>. Run it in the box below if you’d like to see where they appear.</p>
-<div class="cell" data-exercise="summary_look" data-caption="Where the deviance appears">
+</section>
+<section id="step-1.-the-formal-test" class="level2">
+<h2 class="anchored" data-anchor-id="step-1.-the-formal-test">Step 1. The formal test</h2>
+<p><code>check_overdispersion()</code> from the <code>performance</code> package (introduced above) compares the observed variance with what the Poisson model expects. Fill in the function name.</p>
+<div class="cell" data-exercise="detect_demo" data-caption="Overdispersion test">
+<div>
+<div id="webr-3" class="exercise-cell">
+
+</div>
+<script type="webr-3-contents">
+eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyZGlzcGVyc2lvbiB0ZXN0IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJkZXRlY3RfZGVtbyJ9LCJjb2RlIjoiX19fX19fKHBvaXNfZml0KSJ9
+</script>
+</div>
+</div>
+<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="detect_demo">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>The function is <code>check_overdispersion</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="detect_demo">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">check_overdispersion</span>(pois_fit)   <span class="co"># dispersion ratio about 6.1, p &lt; .001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>A dispersion ratio well above 1, with a small p-value, confirms overdispersion. A ratio near 6 means the outcome varies about six times as much as the Poisson model allows.</p>
+</section>
+<section id="step-2.-the-ratios-by-hand" class="level2">
+<h2 class="anchored" data-anchor-id="step-2.-the-ratios-by-hand">Step 2. The ratios by hand</h2>
+<p>The residual deviance divided by its degrees of freedom should be near 1 if the Poisson model fits. The second line computes the Pearson version, which is what <code>check_overdispersion()</code> reports.</p>
+<div class="cell" data-exercise="dispersion_check" data-caption="Dispersion ratios by hand">
 <div>
 <div id="webr-4" class="exercise-cell">
 
 </div>
 <script type="webr-4-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJXaGVyZSB0aGUgZGV2aWFuY2UgYXBwZWFycyIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoic3VtbWFyeV9sb29rIn0sImNvZGUiOiJzdW1tYXJ5KGZpdDMpIn0=
+eyJhdHRyIjp7ImNhcHRpb24iOiJEaXNwZXJzaW9uIHJhdGlvcyBieSBoYW5kIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJkaXNwZXJzaW9uX2NoZWNrIn0sImNvZGUiOiJkZXZpYW5jZShwb2lzX2ZpdCkgLyBkZi5yZXNpZHVhbChwb2lzX2ZpdClcblxuc3VtKHJlc2lkdWFscyhwb2lzX2ZpdCwgdHlwZSA9IFwicGVhcnNvblwiKV4yKSAvIGRmLnJlc2lkdWFsKHBvaXNfZml0KSJ9
 </script>
+</div>
+</div>
+<p>Both ratios are far above 1. They differ (about 5.5 and 6.1) because they measure the leftover variation in slightly different ways. The Pearson version is the one <code>check_overdispersion()</code> tests, so that is the number to report.</p>
+<p>Compare these with the smoking trial in Practice 2.3, where the deviance ratio was about 1.0 once years smoked was in the model. Here, the model already includes every predictor in the data, and the ratio is still near 6.</p>
+</section>
+<section id="after-the-exercise" class="level2">
+<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
+<p>Think these through before you move on.</p>
+<ol type="1">
+<li>The Poisson standard errors assume a dispersion ratio of 1. If the true ratio is about 6, are those standard errors too small or too large?</li>
+<li>Every predictor in the Poisson summary has a tiny p-value. Why should you distrust them here?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Too small. Roughly, the standard errors should be inflated by the square root of the ratio, about 2.5 times.</li>
+<li>The p-values come from standard errors that ignore the extra variation, so they overstate the evidence. Section 3.3 refits the model in a way that accounts for it.</li>
+</ol>
+</div>
 </div>
 </div>
 <script type="webr-data">

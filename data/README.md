@@ -1,4 +1,8 @@
-# About `drinks2.csv`
+# About the data files
+
+This folder holds two teaching datasets. `drinks2.csv` is used in the readings for Sections 3 to 5. `cannabis.csv` is used in the practice pages for the same sections. The practice data for Section 2 are simulated inside the practice pages and have no file.
+
+# `drinks2.csv`
 
 `drinks2.csv` is a teaching dataset adapted from the weekend drinking case study in Section 4.10 of Roback, P., & Legler, J. (2021), *Beyond Multiple Linear Regression: Applied Generalized Linear Models and Multilevel Models in R*, CRC Press. The book's chapter is available at https://bookdown.org/roback/bookdown-BeyondMLR/ch-poissonreg.html.
 
@@ -34,3 +38,16 @@ The 77 original rows are rows 1 to 77 of this file, unchanged.
 ## A note on model choice
 
 Roback and Legler fit a zero-inflated Poisson model to the original data. With the added treatment variable and cases, a zero-inflated negative binomial model fits these teaching data best, which is the conclusion the module reaches in Section 5.
+
+# `cannabis.csv`
+
+`cannabis.csv` is **simulated**. It does not come from any study, and no real participants are represented. It was generated for this module so that learners can practice the Section 3 to 5 workflow on data that differ from the reading's example.
+
+The simulated scenario is a randomized trial of a brief intervention among 200 young adults who all used cannabis in the past year. Because everyone in the sample is a past-year user, a zero means a month without use, not a non-user. The data were generated from a negative binomial model with no structural zeros, so a negative binomial model is the best fit, and zero-inflated and hurdle models add parameters without improving fit.
+
+| Variable | Description |
+|---|---|
+| `uses` | Number of occasions of cannabis use in the past 30 days |
+| `group` | `control` or `treat` |
+| `peer_use` | `TRUE` if the participant reports that close friends use cannabis |
+| `tobacco` | `TRUE` if the participant currently uses tobacco |

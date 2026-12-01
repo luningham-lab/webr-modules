@@ -140,14 +140,14 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQZXJjZW50IGNoYW5nZSBmcm9tIGEgcmF0ZSByYXRpbyIsImVkaXQi
 </section>
 <section id="step-3.-your-turn" class="level2">
 <h2 class="anchored" data-anchor-id="step-3.-your-turn">Step 3. Your turn</h2>
-<p>Convert β = 0.69 into a rate ratio and a percent change. Fill in the blanks.</p>
-<div class="cell" data-exercise="your_rr" data-caption="Convert beta = 0.69">
+<p>Convert β = 0.69 into a rate ratio and a percent change. Then do the same for β = −0.69, a coefficient of the same size with the opposite sign. Fill in the blanks.</p>
+<div class="cell" data-exercise="your_rr" data-caption="Convert beta = 0.69 and beta = -0.69">
 <div>
 <div id="webr-3" class="exercise-cell">
 
 </div>
 <script type="webr-3-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJDb252ZXJ0IGJldGEgPSAwLjY5IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJ5b3VyX3JyIn0sImNvZGUiOiJyciA8LSBfX19fX18oMC42OSlcbnJyXG5cbihyciAtIF9fX19fXykgKiAxMDAifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJDb252ZXJ0IGJldGEgPSAwLjY5IGFuZCBiZXRhID0gLTAuNjkiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InlvdXJfcnIifSwiY29kZSI6InJyX3BvcyA8LSBfX19fX18oMC42OSlcbnJyX3Bvc1xuKHJyX3BvcyAtIF9fX19fXykgKiAxMDBcblxucnJfbmVnIDwtIGV4cChfX19fX18pXG5ycl9uZWdcbihycl9uZWcgLSAxKSAqIDEwMCJ9
 </script>
 </div>
 </div>
@@ -164,7 +164,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb252ZXJ0IGJldGEgPSAwLjY5IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Use <code>exp()</code> for the first blank. Subtract <code>1</code> in the second.</p>
+<p>Use <code>exp()</code> for the first blank and subtract <code>1</code> in the second. For the third blank, use the negative coefficient, <code>-0.69</code>.</p>
 </div>
 </div>
 </div>
@@ -182,9 +182,13 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb252ZXJ0IGJldGEgPSAwLjY5IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>rr <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fl">0.69</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rr               <span class="co"># about 2.0</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>(rr <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">100</span>   <span class="co"># about 99, so roughly double</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>rr_pos <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fl">0.69</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rr_pos                <span class="co"># about 2.0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>(rr_pos <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">100</span>    <span class="co"># about +99, so roughly double</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>rr_neg <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.69</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>rr_neg                <span class="co"># about 0.50</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>(rr_neg <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">100</span>    <span class="co"># about -50, so roughly half</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -245,7 +249,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvIHRvIGNvZWZmaWNpZW50IiwiZWRpdCI6dHJ1ZSwi
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>What to notice.</strong> Equal-sized changes on the log scale are equal <em>ratios</em> on the count scale. A coefficient of −0.69 halves the expected count, and +0.69 doubles it.</p>
+<p><strong>What to notice.</strong> In Step 3, β = 0.69 gave a rate ratio of about 2, so the expected count doubles. β = −0.69 gave about 0.5, so the expected count is cut in half. Flipping the sign of a coefficient flips the direction of the change but keeps its size as a ratio, twice as many one way and half as many the other. That is also why the percent changes look lopsided (+99% and −50%) even though the two coefficients are the same size. On the count scale, effects multiply rather than add.</p>
 </div>
 </div>
 </div>

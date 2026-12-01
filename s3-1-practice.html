@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Practice 3.1 · Meeting the Weekend Drinking Data</title>
+<title>Practice 3.1 · Meeting the Cannabis Use Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -89,7 +89,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Practice 3.1 · Meeting the Weekend Drinking Data</h1>
+<h1 class="title">Practice 3.1 · Meeting the Cannabis Use Data</h1>
 <p class="subtitle lead">Regression Models for Count Outcomes</p>
 </div>
 
@@ -109,40 +109,76 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="cell" data-setup="true" data-exercise="[&quot;by_group&quot;,&quot;dist_plot&quot;]">
 <script type="exercise-setup-by_group-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImJ5X2dyb3VwIiwiZGlzdF9wbG90Il0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpXG5pZiAoIWV4aXN0cyhcImRyaW5rczJcIikpIHtcbiAgZHJpbmtzMiA8LSByZWFkLmNzdihcImh0dHBzOi8vbHVuaW5naGFtLWxhYi5naXRodWIuaW8vd2Vici1tb2R1bGVzL2RhdGEvZHJpbmtzMi5jc3ZcIilcbiAgZHJpbmtzMiRncm91cCA8LSBmYWN0b3IoZHJpbmtzMiRncm91cCwgbGV2ZWxzID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSlcbn0ifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImJ5X2dyb3VwIiwiZGlzdF9wbG90Il0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufSJ9
 </script>
 <script type="exercise-setup-dist_plot-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImJ5X2dyb3VwIiwiZGlzdF9wbG90Il0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpXG5pZiAoIWV4aXN0cyhcImRyaW5rczJcIikpIHtcbiAgZHJpbmtzMiA8LSByZWFkLmNzdihcImh0dHBzOi8vbHVuaW5naGFtLWxhYi5naXRodWIuaW8vd2Vici1tb2R1bGVzL2RhdGEvZHJpbmtzMi5jc3ZcIilcbiAgZHJpbmtzMiRncm91cCA8LSBmYWN0b3IoZHJpbmtzMiRncm91cCwgbGV2ZWxzID0gYyhcImNvbnRyb2xcIiwgXCJ0cmVhdFwiKSlcbn0ifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImJ5X2dyb3VwIiwiZGlzdF9wbG90Il0sInNldHVwIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90Mik7IGxpYnJhcnkoZ2d0aGVtZXMpXG5pZiAoIWV4aXN0cyhcImNhbm5hYmlzXCIpKSB7XG4gIGNhbm5hYmlzIDwtIHJlYWQuY3N2KFwiaHR0cHM6Ly9sdW5pbmdoYW0tbGFiLmdpdGh1Yi5pby93ZWJyLW1vZHVsZXMvZGF0YS9jYW5uYWJpcy5jc3ZcIilcbiAgY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxufSJ9
 </script>
 </div>
-<p><em>The grey boxes are live R. Run the data box below first. It downloads the weekend drinking data into your browser.</em></p>
+<p><em>The grey boxes are live R. The data box below runs on its own when the page opens. It downloads the practice data into your browser.</em></p>
+<section id="a-second-dataset-for-sections-3-to-5" class="level2">
+<h2 class="anchored" data-anchor-id="a-second-dataset-for-sections-3-to-5">A second dataset for Sections 3 to 5</h2>
+<p>The reading uses the weekend drinking data. The practice pages for Sections 3, 4, and 5 use a different dataset, so you carry out each step yourself and reach your own conclusion. That conclusion need not match the reading’s.</p>
+<p>The data come from a simulated trial of a brief intervention for <strong>200 young adults who all used cannabis in the past year</strong>. Half received the intervention (<code>treat</code>) and half did not (<code>control</code>). The outcome is how many times each person used cannabis in the past 30 days.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>uses</code></td>
+<td>Number of occasions of cannabis use in the past 30 days</td>
+</tr>
+<tr class="even">
+<td><code>group</code></td>
+<td><code>control</code> or <code>treat</code></td>
+</tr>
+<tr class="odd">
+<td><code>peer_use</code></td>
+<td><code>TRUE</code> if the participant reports that close friends use cannabis</td>
+</tr>
+<tr class="even">
+<td><code>tobacco</code></td>
+<td><code>TRUE</code> if the participant currently uses tobacco</td>
+</tr>
+</tbody>
+</table>
+<p>Keep one design feature in mind for Section 4. Everyone in the sample used cannabis in the past year, so a zero here means a month without use, not a person who never uses.</p>
+</section>
 <section id="load-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="load-the-data">Load the data</h2>
-<div class="cell" data-autorun="true" data-caption="Load drinks2">
+<div class="cell" data-autorun="true" data-caption="Load the cannabis use data">
 <div>
 <div id="webr-2" class="exercise-cell">
 
 </div>
 <script type="webr-2-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJMb2FkIGRyaW5rczIiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlfSwiY29kZSI6ImxpYnJhcnkoZ2dwbG90MilcbmxpYnJhcnkoZ2d0aGVtZXMpXG5cbmRyaW5rczIgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2RyaW5rczIuY3N2XCIpXG5kcmlua3MyJGdyb3VwIDwtIGZhY3Rvcihkcmlua3MyJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxuXG5zdHIoZHJpbmtzMikifQ==
+eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJMb2FkIHRoZSBjYW5uYWJpcyB1c2UgZGF0YSIsImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShnZ3Bsb3QyKVxubGlicmFyeShnZ3RoZW1lcylcblxuY2FubmFiaXMgPC0gcmVhZC5jc3YoXCJodHRwczovL2x1bmluZ2hhbS1sYWIuZ2l0aHViLmlvL3dlYnItbW9kdWxlcy9kYXRhL2Nhbm5hYmlzLmNzdlwiKVxuY2FubmFiaXMkZ3JvdXAgPC0gZmFjdG9yKGNhbm5hYmlzJGdyb3VwLCBsZXZlbHMgPSBjKFwiY29udHJvbFwiLCBcInRyZWF0XCIpKVxuXG5zdHIoY2FubmFiaXMpIn0=
 </script>
 </div>
 </div>
-<p>There are 87 students. <code>drinks</code> is the count outcome, and <code>group</code>, <code>first_year</code>, and <code>off_campus</code> are the predictors. Setting the factor levels makes <code>control</code> the reference group.</p>
+<p>Setting the factor levels makes <code>control</code> the reference group.</p>
 </section>
 <section id="step-1.-look-at-the-distribution" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-look-at-the-distribution">Step 1. Look at the distribution</h2>
-<div class="cell" data-exercise="dist_plot" data-caption="Distribution of weekend drinks">
+<div class="cell" data-exercise="dist_plot" data-caption="Distribution of cannabis use">
 <div>
 <div id="webr-3" class="exercise-cell">
 
 </div>
 <script type="webr-3-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJEaXN0cmlidXRpb24gb2Ygd2Vla2VuZCBkcmlua3MiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6ImRpc3RfcGxvdCJ9LCJjb2RlIjoiZ2dwbG90KGRyaW5rczIsIGFlcyh4ID0gZHJpbmtzKSkgK1xuICBnZW9tX2JhcigpICtcbiAgbGFicyh4ID0gXCJXZWVrZW5kIGRyaW5rc1wiLCB5ID0gXCJOdW1iZXIgb2Ygc3R1ZGVudHNcIikgK1xuICB0aGVtZV9jbGVhbihiYXNlX3NpemUgPSAxMikifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJEaXN0cmlidXRpb24gb2YgY2FubmFiaXMgdXNlIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJkaXN0X3Bsb3QifSwiY29kZSI6ImdncGxvdChjYW5uYWJpcywgYWVzKHggPSB1c2VzKSkgK1xuICBnZW9tX2JhcigpICtcbiAgbGFicyh4ID0gXCJPY2Nhc2lvbnMgb2YgdXNlLCBwYXN0IDMwIGRheXNcIiwgeSA9IFwiTnVtYmVyIG9mIHBhcnRpY2lwYW50c1wiKSArXG4gIHRoZW1lX2NsZWFuKGJhc2Vfc2l6ZSA9IDEyKSJ9
 </script>
 </div>
 </div>
-<p>Notice the tall bar at zero and the long right tail. One student reported 22 drinks.</p>
+<p>Notice the tall bar at zero and the long right tail. Half of the participants used twice or less, but a few reported 30 or more occasions.</p>
 </section>
 <section id="step-2.-mean-and-variance-overall" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-mean-and-variance-overall">Step 2. Mean and variance overall</h2>
@@ -152,22 +188,22 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEaXN0cmlidXRpb24gb2Ygd2Vla2VuZCBkcmlua3MiLCJlZGl0Ijp0
 
 </div>
 <script type="webr-4-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJPdmVyYWxsIG1lYW4gYW5kIHZhcmlhbmNlIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZX0sImNvZGUiOiJjKG1lYW4gPSBtZWFuKGRyaW5rczIkZHJpbmtzKSwgdmFyaWFuY2UgPSB2YXIoZHJpbmtzMiRkcmlua3MpKSJ9
+eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJPdmVyYWxsIG1lYW4gYW5kIHZhcmlhbmNlIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZX0sImNvZGUiOiJjKG1lYW4gPSBtZWFuKGNhbm5hYmlzJHVzZXMpLCB2YXJpYW5jZSA9IHZhcihjYW5uYWJpcyR1c2VzKSkifQ==
 </script>
 </div>
 </div>
-<p>The variance is nearly five times the mean. A Poisson distribution would have them equal.</p>
+<p>The variance is more than eight times the mean. A true Poisson distribution means they should be equal.</p>
 </section>
 <section id="step-3.-your-turn-by-group" class="level2">
 <h2 class="anchored" data-anchor-id="step-3.-your-turn-by-group">Step 3. Your turn, by group</h2>
-<p>Use <code>tapply()</code> to compute the mean and the variance of <code>drinks</code> within each <code>group</code>.</p>
+<p>Use <code>tapply()</code> to compute the mean and the variance of <code>uses</code> within each <code>group</code>.</p>
 <div class="cell" data-exercise="by_group" data-caption="Mean and variance by group">
 <div>
 <div id="webr-5" class="exercise-cell">
 
 </div>
 <script type="webr-5-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiYnlfZ3JvdXAifSwiY29kZSI6InRhcHBseShkcmlua3MyJGRyaW5rcywgZHJpbmtzMiRfX19fX18sIG1lYW4pXG50YXBwbHkoZHJpbmtzMiRkcmlua3MsIGRyaW5rczIkX19fX19fLCBfX19fX18pIn0=
+eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiYnlfZ3JvdXAifSwiY29kZSI6InRhcHBseShjYW5uYWJpcyR1c2VzLCBjYW5uYWJpcyRfX19fX18sIG1lYW4pXG50YXBwbHkoY2FubmFiaXMkdXNlcywgY2FubmFiaXMkX19fX19fLCBfX19fX18pIn0=
 </script>
 </div>
 </div>
@@ -202,13 +238,42 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUs
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(drinks2<span class="sc">$</span>drinks, drinks2<span class="sc">$</span>group, mean)  <span class="co"># about 3.43 and 1.38</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(drinks2<span class="sc">$</span>drinks, drinks2<span class="sc">$</span>group, var)   <span class="co"># about 20.19 and 2.67</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(cannabis<span class="sc">$</span>uses, cannabis<span class="sc">$</span>group, mean)  <span class="co"># about 5.53 and 2.86</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(cannabis<span class="sc">$</span>uses, cannabis<span class="sc">$</span>group, var)   <span class="co"># about 50.7 and 15.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>In the control group the variance is about six times the mean. Try the same code with <code>first_year</code> in place of <code>group</code>. First-year students have a very low mean and a very low variance, because most of them report zero.</p>
+<p>In both groups the variance is several times the mean, so splitting by treatment does not remove the extra spread. Try the same code with <code>peer_use</code> in place of <code>group</code>. Participants whose friends use cannabis have a higher mean, and an even larger variance.</p>
+</section>
+<section id="after-the-exercise" class="level2">
+<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
+<p>Think these through before you move on.</p>
+<ol type="1">
+<li>How did the control group’s variance compare with its mean? What about the treatment group?</li>
+<li>What features of the distribution suggest the variance will be large?</li>
+<li>The reading names three sources of overdispersion. Which seem plausible for these data?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The control variance (about 51) is roughly nine times its mean (about 5.5). The treatment variance (about 16) is about five times its mean (about 2.9).</li>
+<li>The many zeros together with a long right tail. Values far from the mean on both sides make the variance large.</li>
+<li>Unmeasured differences between people are very plausible, since some people use rarely and others nearly daily. Clustering is not part of this design. Excess zeros are possible, but because everyone used in the past year, the zeros are more likely ordinary off months. Section 4 checks this.</li>
+</ol>
+</div>
+</div>
+</div>
 <script type="webr-data">
 eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC42LjAvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyIsImdncGxvdDIiLCJnZ3RoZW1lcyJdLCJyZXBvcyI6W119LCJyZW5kZXJfZGYiOiJkZWZhdWx0In0=
 </script>
