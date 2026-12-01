@@ -128,6 +128,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbIm5iX2ZpdF9kZW1vIiwi
 </script>
 </div>
 <p><em>The grey boxes are live R. The cannabis use data, the Poisson model <code>pois_fit</code>, and the negative binomial model <code>nb_fit</code> are loaded for every box. Both models use <code>group</code>, <code>peer_use</code>, and <code>tobacco</code>.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through before you open the suggested answer.</em></p>
 <section id="step-1.-a-negative-binomial-fit" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-a-negative-binomial-fit">Step 1. A negative binomial fit</h2>
 <p><code>glm.nb()</code> from <code>MASS</code> fits the model. There is <strong>no <code>family</code> argument</strong>; the function is specifically for negative binomial (hence the <code>.nb</code>).</p>
@@ -141,8 +142,29 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgdGhlIE5CIChkZW1vbnN0cmF0aW9uKSIsImVkaXQiOnRydWUs
 </script>
 </div>
 </div>
-<p>The exponentiated coefficients are rate ratios, read exactly as in Poisson regression. The intervention is associated with about half as many occasions of use (RR ≈ 0.52). Having friends who use roughly doubles the expected count, and tobacco use raises it by about 70%.</p>
-<p><code>nb_fit$theta</code> is the dispersion parameter, about 0.76 here. Remember that in <code>glm.nb()</code> a <em>smaller</em> θ means <em>more</em> overdispersion. A very large θ would mean the negative binomial is behaving like a Poisson.</p>
+<p>The exponentiated coefficients are rate ratios, read exactly as in Poisson regression. <code>nb_fit$theta</code> is the dispersion parameter. Remember that in <code>glm.nb()</code> a <em>smaller</em> θ means <em>more</em> overdispersion, and a very large θ would mean the negative binomial is behaving like a Poisson.</p>
+<p><strong>Pause and interpret.</strong> Interpret the rate ratio and confidence interval for each predictor in a sentence. What does θ ≈ 0.76 say about the amount of overdispersion?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Intervention</strong> (RR ≈ 0.52, 95% CI 0.36 to 0.75). Intervention participants are expected to use about half as often, a reduction of roughly 48%.</li>
+<li><strong>Peer use</strong> (RR ≈ 2.07, 95% CI 1.44 to 2.96). Having friends who use roughly doubles the expected count.</li>
+<li><strong>Tobacco</strong> (RR ≈ 1.71, 95% CI 1.18 to 2.51). Tobacco users are expected to use about 70% more often.</li>
+</ul>
+<p>A θ below 1 means a lot of overdispersion. For someone with an expected count of 4, the variance would be about 4 + 4²/0.76 ≈ 25, compared with 4 under a Poisson model.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-2.-your-turn-fit-it-yourself" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-your-turn-fit-it-yourself">Step 2. Your turn, fit it yourself</h2>
@@ -159,7 +181,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgdGhlIE5CIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="nb_your_own">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -168,7 +190,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgdGhlIE5CIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The formula is <code>uses ~ group + peer_use + tobacco</code>. Leave out the <code>family</code> argument. Then pass <code>my_nb</code> to <code>tidy()</code>.</p>
 </div>
@@ -177,7 +199,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgdGhlIE5CIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="nb_your_own">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -186,7 +208,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgdGhlIE5CIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>my_nb <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(uses <span class="sc">~</span> group <span class="sc">+</span> peer_use <span class="sc">+</span> tobacco, <span class="at">data =</span> cannabis)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(my_nb, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -210,7 +232,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb21wYXJlIHN0YW5kYXJkIGVycm9ycyIsImVkaXQiOnRydWUsImV2
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="se_compare">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -219,7 +241,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb21wYXJlIHN0YW5kYXJkIGVycm9ycyIsImVkaXQiOnRydWUsImV2
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The Poisson model is <code>pois_fit</code> and the negative binomial model is <code>nb_fit</code>.</p>
 </div>
@@ -228,7 +250,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb21wYXJlIHN0YW5kYXJkIGVycm9ycyIsImVkaXQiOnRydWUsImV2
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="se_compare">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -237,7 +259,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb21wYXJlIHN0YW5kYXJkIGVycm9ycyIsImVkaXQiOnRydWUsImV2
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pois_tab <span class="ot">&lt;-</span> <span class="fu">tidy</span>(pois_fit)[, <span class="fu">c</span>(<span class="st">"term"</span>, <span class="st">"estimate"</span>, <span class="st">"std.error"</span>, <span class="st">"p.value"</span>)]</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>nb_tab   <span class="ot">&lt;-</span> <span class="fu">tidy</span>(nb_fit)[, <span class="fu">c</span>(<span class="st">"term"</span>, <span class="st">"estimate"</span>, <span class="st">"std.error"</span>, <span class="st">"p.value"</span>)]</span>
@@ -247,7 +269,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb21wYXJlIHN0YW5kYXJkIGVycm9ycyIsImVkaXQiOnRydWUsImV2
 </div>
 </div>
 </div>
-<p>The estimates are similar, and every NB standard error is about two and a half times the Poisson one. All three predictors stay significant here, but look at <code>tobaccoTRUE</code>. Its p-value moves from about 0.000000009 to about .005. The Poisson model was far more certain than the data justify.</p>
+<p><strong>Pause and interpret.</strong> How do the estimates compare between the two models? How do the standard errors compare, and how does that match the dispersion ratio you found in Practice 3.2? Do any conclusions change?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The estimates are similar. Every NB standard error is about two and a half times the Poisson one, which matches the square root of the dispersion ratio (√6 ≈ 2.5).</p>
+<p>All three predictors stay significant here, but the evidence is far weaker than the Poisson claimed. Tobacco’s p-value moves from about 0.000000009 to about .005. The Poisson model was far more certain than the data justify. In the reading’s drinking data, the same change made off-campus residence lose significance altogether.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-4.-compare-aic" class="level2">
 <h2 class="anchored" data-anchor-id="step-4.-compare-aic">Step 4. Compare AIC</h2>
@@ -261,7 +300,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBSUMgY29tcGFyaXNvbiIsImVkaXQiOnRydWUsImV2YWwiOnRydWUs
 </script>
 </div>
 </div>
-<p>Lower AIC is better. The NB’s AIC is lower by more than 500, so it fits these overdispersed data much better.</p>
+<p><strong>Pause and interpret.</strong> Which model fits better, and by how much? Is the difference large by the rule of thumb on the content page?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Lower AIC is better. The NB’s AIC (about 980) is more than 500 points below the Poisson’s (about 1541). Differences above about 10 are usually treated as strong evidence, so the NB fits these overdispersed data much better.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-5.-your-turn-predicted-counts" class="level2">
 <h2 class="anchored" data-anchor-id="step-5.-your-turn-predicted-counts">Step 5. Your turn, predicted counts</h2>
@@ -278,7 +333,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyB3aXRoIHByb3BvcnRpb25hbCB3ZWlnaHRz
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="nb_emmeans">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -287,7 +342,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyB3aXRoIHByb3BvcnRpb25hbCB3ZWlnaHRz
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The value is <code>"proportional"</code>.</p>
 </div>
@@ -296,7 +351,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyB3aXRoIHByb3BvcnRpb25hbCB3ZWlnaHRz
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="nb_emmeans">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -305,7 +360,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyB3aXRoIHByb3BvcnRpb25hbCB3ZWlnaHRz
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>emm_prop <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(nb_fit, <span class="sc">~</span> group, <span class="at">regrid =</span> <span class="st">"response"</span>,</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">weights =</span> <span class="st">"proportional"</span>)</span>
@@ -317,7 +372,25 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyB3aXRoIHByb3BvcnRpb25hbCB3ZWlnaHRz
 </div>
 </div>
 </div>
-<p>With proportional weights, the intervention group is predicted to use about 2.7 fewer times in 30 days. Equal weights give higher counts for both groups. They pretend half the sample uses tobacco, but only about a third does, and tobacco users have higher counts. The rate ratio is the same either way (2.90 / 5.56 and 3.16 / 6.05 are both about 0.52).</p>
+<p><strong>Pause and interpret.</strong> With proportional weights, how many fewer uses does the model predict for the intervention group? Why do equal weights give higher counts for both groups? Does the rate ratio change?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>About 2.7 fewer uses in 30 days (95% CI 1.1 to 4.2), from about 5.6 to about 2.9.</p>
+<p>Equal weights pretend half the sample uses tobacco, but only about a third does, and tobacco users have higher counts. Giving them more weight raises the predicted counts for both groups.</p>
+<p>The rate ratio is the same either way (2.90 / 5.56 and 3.16 / 6.05 are both about 0.52). The model has no interactions, so treatment multiplies the expected count by the same amount for every combination of the other predictors.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-6.-your-turn-one-specific-profile" class="level2">
 <h2 class="anchored" data-anchor-id="step-6.-your-turn-one-specific-profile">Step 6. Your turn, one specific profile</h2>
@@ -334,7 +407,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyBmb3Igb25lIHByb2ZpbGUiLCJlZGl0Ijp0
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="nb_profile">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -343,7 +416,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyBmb3Igb25lIHByb2ZpbGUiLCJlZGl0Ijp0
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Use <code>peer_use = TRUE</code> and <code>tobacco = FALSE</code>.</p>
 </div>
@@ -352,7 +425,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyBmb3Igb25lIHByb2ZpbGUiLCJlZGl0Ijp0
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="nb_profile">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -361,7 +434,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyBmb3Igb25lIHByb2ZpbGUiLCJlZGl0Ijp0
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>emm_profile <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(nb_fit, <span class="sc">~</span> group, <span class="at">regrid =</span> <span class="st">"response"</span>,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">at =</span> <span class="fu">list</span>(<span class="at">peer_use =</span> <span class="cn">TRUE</span>, <span class="at">tobacco =</span> <span class="cn">FALSE</span>))</span>
@@ -371,42 +444,21 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgdXNlcyBmb3Igb25lIHByb2ZpbGUiLCJlZGl0Ijp0
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>What to notice.</strong> For this profile the difference is a little larger than the proportional average, because participants whose friends use cannabis use more. The rate ratio is the same for every profile. The difference in uses is not.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>The NB standard errors were about two and a half times the Poisson ones. How does that match the dispersion ratio you found in Practice 3.2?</li>
-<li>Proportional and equal weights gave different predicted counts but the same rate ratio. Why?</li>
-<li>When would you report a single profile, like the one in Step 6, instead of the proportional average?</li>
-</ol>
+<p><strong>Pause and interpret.</strong> How does this profile’s difference compare with the proportional average from Step 5? Why do they differ? When would you report a single profile instead of the average?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>The dispersion ratio was about 6, and the square root of 6 is about 2.5. The NB standard errors grew by roughly that factor.</li>
-<li>The model has no interactions, so treatment multiplies the expected count by the same amount for every combination of the other predictors. Changing how those combinations are weighted shifts both groups’ counts by the same proportion.</li>
-<li>When a particular kind of person matters for the question, such as the typical client in a clinic. The proportional average describes the sample as a whole.</li>
-</ol>
+<p>For this profile the difference is about 2.9 uses, a little larger than the proportional average of 2.7. Participants whose friends use cannabis use more, so the same rate ratio removes more occasions. The rate ratio is the same for every profile. The difference in uses is not.</p>
+<p>Report a profile when a particular kind of person matters for the question, such as the typical client in a clinic. The proportional average describes the sample as a whole.</p>
 </div>
 </div>
 </div>

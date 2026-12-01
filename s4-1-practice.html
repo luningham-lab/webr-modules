@@ -122,6 +122,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInNoYXJlX3plcm8iLCJ6
 </script>
 </div>
 <p><em>The grey boxes are live R. The cannabis use data, the Poisson model <code>pois_fit</code>, and the negative binomial model <code>nb_fit</code> are loaded for every box.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through before you open the suggested answer.</em></p>
 <section id="step-1.-see-the-spike-at-zero" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-see-the-spike-at-zero">Step 1. See the spike at zero</h2>
 <div class="cell" data-autorun="true" data-caption="Distribution of cannabis use">
@@ -185,6 +186,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcm9wb3J0aW9uIG9mIHplcm9zIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 </div>
 </div>
+<p><strong>Pause and interpret.</strong> What share of participants reported no use this month? Is that a lot for an outcome whose mean is about 4.2?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>About 28%, or 56 of 200 participants. That is a lot. A Poisson count with a mean of 4.2 is zero only about 1.5% of the time, so a single Poisson distribution would produce about 3 zeros in a sample this size. The predictors explain some of the gap, as Step 4 shows, but not most of it.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-3.-your-turn-zeros-by-peer-use" class="level2">
 <h2 class="anchored" data-anchor-id="step-3.-your-turn-zeros-by-peer-use">Step 3. Your turn, zeros by peer use</h2>
@@ -201,7 +219,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBwZWVyIHVzZSIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="zero_by_peer">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -210,7 +228,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBwZWVyIHVzZSIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The grouping variable is <code>peer_use</code>.</p>
 </div>
@@ -219,7 +237,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBwZWVyIHVzZSIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="zero_by_peer">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -228,14 +246,30 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvcyBieSBwZWVyIHVzZSIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(cannabis<span class="sc">$</span>uses <span class="sc">==</span> <span class="dv">0</span>, cannabis<span class="sc">$</span>peer_use, mean)  <span class="co"># about 0.37 and 0.20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>About 37% of participants without peer use reported no use this month, compared with about 20% of those whose friends use. That difference alone doesn’t reveal structural zeros. People who use less often are also more likely to have an off month by chance.</p>
+<p><strong>Pause and interpret.</strong> Which participants contribute more of the zeros? Does that difference, by itself, point to structural zeros?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>About 37% of participants without peer use reported no use this month, compared with about 20% of those whose friends use. By itself that doesn’t point to structural zeros. People who use less often are also more likely to have an off month by chance. The design, in which everyone is a past-year user, argues against an always-zero group.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-4.-your-turn-how-many-zeros-does-the-poisson-expect" class="level2">
 <h2 class="anchored" data-anchor-id="step-4.-your-turn-how-many-zeros-does-the-poisson-expect">Step 4. Your turn, how many zeros does the Poisson expect?</h2>
@@ -252,7 +286,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQi
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="pois_zeros">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -261,7 +295,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>You want the probability of a count of <code>0</code>.</p>
 </div>
@@ -270,7 +304,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQi
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="pois_zeros">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -279,14 +313,30 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJFeHBlY3RlZCB6ZXJvcyB1bmRlciB0aGUgUG9pc3NvbiIsImVkaXQi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">dpois</span>(<span class="dv">0</span>, <span class="fu">fitted</span>(pois_fit)))   <span class="co"># about 11, versus 56 observed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>The Poisson model expects about 11 zeros, but 56 were observed. That is a much bigger gap than in the reading.</p>
+<p><strong>Pause and interpret.</strong> How many zeros does the Poisson expect, and how does that compare with what was observed?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>About 11 zeros, against 56 observed. The Poisson model accounts for only about a fifth of the zeros, a much bigger gap than in the reading’s drinking data.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-5.-the-same-check-with-performance" class="level2">
 <h2 class="anchored" data-anchor-id="step-5.-the-same-check-with-performance">Step 5. The same check with <code>performance</code></h2>
@@ -301,43 +351,22 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJaZXJvLWluZmxhdGlvbiBjaGVja3MiLCJlZGl0Ijp0cnVlLCJldmFs
 </script>
 </div>
 </div>
-<p>The Poisson’s ratio of predicted to observed zeros is 0.20, and it is flagged. The negative binomial predicts 55 zeros against 56 observed, a ratio of 0.98, and it is not flagged.</p>
-<div class="callout callout-style-simple callout-tip">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>What to notice.</strong> The Poisson’s missing zeros were a symptom of overdispersion, not evidence of a separate always-zero group. Once the negative binomial allows for extra variation, it accounts for the zeros. That fits the design, since everyone in this sample used cannabis in the past year. Compare the reading’s drinking data, where even the negative binomial fell short and some students plausibly never drink.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>Which participants contribute more of the zeros? Does that, by itself, point to structural zeros?</li>
-<li>Why does the negative binomial predict more zeros than the Poisson?</li>
-<li>Name an outcome from your own research where structural zeros are plausible, and one where they are not.</li>
-</ol>
+<p><strong>Pause and interpret.</strong> Which model is flagged for too few zeros? Why does the negative binomial predict more zeros than the Poisson? Given this result and the study design, do you expect these data to need a zero-inflated model? Then name an outcome from your own research where structural zeros are plausible, and one where they are not.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>Participants without friends who use. By itself that doesn’t point to structural zeros, because a lower expected count also makes a zero more likely by chance. The design, in which everyone is a past-year user, argues against an always-zero group.</li>
-<li>Its extra variance spreads probability toward both tails, including zero. At the same mean, a more dispersed count is more likely to be zero.</li>
-<li>Answers will vary. Days of alcohol use in a general population sample may include lifetime abstainers (structural zeros). Cigarettes smoked in a sample of current daily smokers should not.</li>
-</ol>
+<p>The Poisson is flagged, with a ratio of predicted to observed zeros of 0.20. The negative binomial predicts 55 zeros against 56 observed, a ratio of 0.98, and it is not flagged. Its extra variance spreads probability toward both tails, including zero, so at the same mean a more dispersed count is more likely to be zero.</p>
+<p>The Poisson’s missing zeros were a symptom of overdispersion, not evidence of a separate always-zero group. That fits the design, since everyone used cannabis in the past year, so a zero-inflated model probably isn’t needed. Compare the reading’s drinking data, where even the negative binomial fell short and some students plausibly never drink. Practice 4.2 tests this directly.</p>
+<p>Examples from your own work will vary. Days of alcohol use in a general population sample may include lifetime abstainers, who are structural zeros. Cigarettes smoked in a sample of current daily smokers should not.</p>
 </div>
 </div>
 </div>

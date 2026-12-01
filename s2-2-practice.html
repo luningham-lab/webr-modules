@@ -125,6 +125,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImZpdF9ycl9kZW1vIiwi
 </script>
 </div>
 <p><em>The grey boxes are live R. Edit and press <strong>Run Code</strong> to run in your browser. The data box below runs on its own when the page opens.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through before you open the suggested answer.</em></p>
 <section id="a-new-study" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-study">A new study</h2>
 <p>The reading used a weekend drinking trial. Here you will repeat the same steps on a different study, so you practice the method rather than retrace the reading.</p>
@@ -155,7 +156,23 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJEaXN0cmlidXRpb24gb2YgdGhlIG91dGNv
 </script>
 </div>
 </div>
-<p>Both groups show the non-negative, slightly right-skewed shape of counts, and the counseling group sits a little lower.</p>
+<p><strong>Pause and interpret.</strong> How do the two groups’ distributions differ? Do they look like count data?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Both show whole-number values with nothing below zero and a slight right skew, the usual shape of counts. The counseling group sits a little lower.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="the-syntax-one-piece-at-a-time" class="level2">
 <h2 class="anchored" data-anchor-id="the-syntax-one-piece-at-a-time">The syntax, one piece at a time</h2>
@@ -176,6 +193,24 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJBIGZpcnN0IFBvaXNzb24gZml0IiwiZWRp
 <li><strong><code>family = poisson</code></strong> makes this Poisson regression rather than linear regression. It applies the log link automatically.</li>
 </ul>
 <p>The coefficients are on the <strong>log scale</strong>. <code>(Intercept)</code> is the log expected count for the reference group (control). <code>grouptreat</code> is the log rate ratio for counseling versus usual care.</p>
+<p><strong>Pause and interpret.</strong> Is the <code>grouptreat</code> coefficient positive or negative, and what does its sign tell you before you convert anything? Can you read it as “0.31 fewer cigarettes”? In your own words, what does <code>family = poisson</code> change compared with ordinary linear regression?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>It is about −0.31. The negative sign says counseled smokers smoked fewer cigarettes. It is not “0.31 fewer cigarettes,” because it is on the log scale. Exponentiating it gives the rate ratio, which the next step does.</p>
+<p><code>family = poisson</code> treats the outcome as a Poisson count and models the log of the expected count. Effects become multiplicative, and predictions can’t fall below zero.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="from-log-scale-to-rate-ratios" class="level2">
 <h2 class="anchored" data-anchor-id="from-log-scale-to-rate-ratios">From log scale to rate ratios</h2>
@@ -190,7 +225,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvcyB3aXRoIGJyb29tOjp0aWR5KCkiLCJlZGl0Ijp0
 </script>
 </div>
 </div>
-<p>In the <code>grouptreat</code> row the estimate is about <strong>0.73</strong>. Counseled smokers’ expected cigarettes are about 73% of usual-care smokers’, a <strong>27% reduction</strong>. The confidence interval doesn’t include 1, so the effect is statistically significant. The intercept, about 7.4, is the expected count in the control group.</p>
+<p><strong>Pause and interpret.</strong> Interpret the <code>grouptreat</code> rate ratio and its confidence interval in a sentence. What does the intercept mean on this scale?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The estimate is about <strong>0.73</strong> (95% CI 0.67 to 0.80). Counseled smokers’ expected cigarettes are about 73% of usual-care smokers’, a <strong>27% reduction</strong>. The interval doesn’t include 1, so the effect is statistically significant. The intercept, about 7.4, is the expected number of cigarettes in the control group.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="now-you-fit-one" class="level2">
 <h2 class="anchored" data-anchor-id="now-you-fit-one">Now you fit one</h2>
@@ -207,7 +258,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgeW91ciBmaXJzdCBQb2lzc29uIG1vZGVsIiwiZWRpdCI6dHJ1
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="fit_your_own">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -216,7 +267,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgeW91ciBmaXJzdCBQb2lzc29uIG1vZGVsIiwiZWRpdCI6dHJ1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The outcome is <code>cigs</code>, the predictor is <code>group</code>, and the family is <code>poisson</code> (no quotes). Pass your model object, <code>my_fit</code>, to <code>tidy()</code>.</p>
 </div>
@@ -225,7 +276,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgeW91ciBmaXJzdCBQb2lzc29uIG1vZGVsIiwiZWRpdCI6dHJ1
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="fit_your_own">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -234,7 +285,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgeW91ciBmaXJzdCBQb2lzc29uIG1vZGVsIiwiZWRpdCI6dHJ1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>my_fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(cigs <span class="sc">~</span> group, <span class="at">data =</span> cigs_data, <span class="at">family =</span> poisson)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(my_fit, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -269,7 +320,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBZGQgeWVhcnMgc21va2VkIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="covariate_your_own">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -278,7 +329,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBZGQgeWVhcnMgc21va2VkIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The formula is <code>cigs ~ group + years_smoked</code>.</p>
 </div>
@@ -287,7 +338,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBZGQgeWVhcnMgc21va2VkIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="covariate_your_own">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -296,7 +347,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBZGQgeWVhcnMgc21va2VkIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>my_fit2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(cigs <span class="sc">~</span> group <span class="sc">+</span> years_smoked, <span class="at">data =</span> cigs_data, <span class="at">family =</span> poisson)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(my_fit2, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -304,7 +355,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBZGQgeWVhcnMgc21va2VkIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwi
 </div>
 </div>
 </div>
-<p>With years smoked added, the counseling effect barely moves (still about 0.73). Unlike age in the reading, though, years smoked clearly predicts the outcome. Its rate ratio of about 1.04 is per year, so ten more years of smoking multiplies expected cigarettes by about 1.04<sup>10</sup> ≈ 1.42. In practice, random assignment means years smoked should not be confounded with group. A covariate can predict the outcome strongly and still leave the treatment effect unchanged.</p>
+<p><strong>Pause and interpret.</strong> Did the counseling rate ratio change when you added years smoked? Is years smoked related to the outcome, and how would you describe its effect over ten years? Why might a covariate predict the outcome yet leave the treatment effect unchanged?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The counseling effect barely moves (still about 0.73). Unlike age in the reading, though, years smoked clearly predicts the outcome. Its rate ratio of about 1.04 is per year, so ten more years of smoking multiplies expected cigarettes by about 1.04<sup>10</sup> ≈ 1.42, roughly 42% more.</p>
+<p>Random assignment means years smoked should not be related to group. Adjusting for it doesn’t change the group comparison. It explains other variation in the outcome instead.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="from-ratios-to-predicted-counts" class="level2">
 <h2 class="anchored" data-anchor-id="from-ratios-to-predicted-counts">From ratios to predicted counts</h2>
@@ -322,7 +390,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgY2lnYXJldHRlcyBmb3IgZWFjaCBncm91cCIsImVk
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="predicted_counts">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -331,7 +399,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgY2lnYXJldHRlcyBmb3IgZWFjaCBncm91cCIsImVk
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Use your model, <code>my_fit</code>, and set <code>regrid = "response"</code>.</p>
 </div>
@@ -340,7 +408,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgY2lnYXJldHRlcyBmb3IgZWFjaCBncm91cCIsImVk
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="predicted_counts">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -349,7 +417,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgY2lnYXJldHRlcyBmb3IgZWFjaCBncm91cCIsImVk
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>emm <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(my_fit, <span class="sc">~</span> group, <span class="at">regrid =</span> <span class="st">"response"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>emm                  <span class="co"># about 7.37 for control and 5.40 for counseling</span></span>
@@ -358,34 +426,22 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQcmVkaWN0ZWQgY2lnYXJldHRlcyBmb3IgZWFjaCBncm91cCIsImVk
 </div>
 </div>
 </div>
-<p>Counseled smokers are expected to smoke about 2 fewer cigarettes a day. The ratio of the two predicted counts, 5.40 / 7.37, is the rate ratio from <code>tidy()</code>. The difference tells you how many cigarettes that ratio represents.</p>
 <p>Try the same code with <code>my_fit2</code> in place of <code>my_fit</code>. With a continuous covariate in the model, <code>emmeans()</code> sets years smoked to its sample average, about 14 years, so the predicted counts shift slightly.</p>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>In your own words, what does <code>family = poisson</code> change about the model compared with ordinary linear regression?</li>
-<li>Years smoked clearly predicted cigarettes, yet the counseling effect barely changed when you added it. Why?</li>
-<li>The rate ratio is about 0.73 and the difference is about 2 cigarettes per day. Which would you lead with when presenting to clinicians, and which to methodologists?</li>
-</ol>
+<p><strong>Pause and interpret.</strong> How many fewer cigarettes per day does the model predict with counseling? Check that the ratio of the two predicted counts matches the rate ratio. Which number would you lead with when presenting to clinicians, and which to methodologists?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>It treats the outcome as a count with a Poisson distribution and models the log of the expected count, so effects are multiplicative and predictions can’t fall below zero.</li>
-<li>Randomization made years smoked unrelated to group, so adjusting for it doesn’t change the group comparison. It explains other variation in the outcome instead.</li>
-<li>Clinicians usually find “about 2 fewer cigarettes a day” easier to use. Methodologists will expect the rate ratio with its confidence interval. A good report gives both.</li>
-</ol>
+<p>About 2 fewer cigarettes a day (7.37 vs.&nbsp;5.40, 95% CI for the difference 1.40 to 2.55). The ratio 5.40 / 7.37 ≈ 0.73 is the rate ratio from <code>tidy()</code>. The difference tells you how many cigarettes that ratio represents.</p>
+<p>Clinicians usually find “about 2 fewer cigarettes a day” easier to use. Methodologists will expect the rate ratio with its confidence interval. A good report gives both.</p>
 </div>
 </div>
 </div>

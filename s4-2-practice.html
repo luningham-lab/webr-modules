@@ -125,6 +125,17 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInppcF9maXRfZGVtbyIs
 </script>
 </div>
 <p><em>The grey boxes are live R. The cannabis use data and four models are loaded for every box. <code>nb_fit</code> is the negative binomial from Practice 3.3, and <code>zip_fit</code>, <code>zinb_fit</code>, and <code>hnb_fit</code> are the models you build on this page. If the boxes don’t load, the <code>pscl</code> package may not be available in your browser. Copy the code into a local R session instead.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through, or jot down an answer, before you open the suggested answer.</em></p>
+<div class="callout callout-style-simple callout-warning">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Interpret now, decide later.</strong> This page fits three candidate models. Practice reading each one, but hold off on conclusions about individual effects. Section 5 compares the models and settles on the best fit, and that is the model whose effects you would report.</p>
+</div>
+</div>
+</div>
 <section id="step-1.-a-zip-model" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-a-zip-model">Step 1. A ZIP model</h2>
 <p><code>zeroinfl()</code> from <code>pscl</code> takes a two-part formula. Count predictors go before the <code>|</code> and zero-inflation predictors go after it. Here all three predictors go in the count part. Treatment and peer use go in the zero part, so the model can ask whether either one predicts belonging to an always-zero group.</p>
@@ -134,11 +145,30 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInppcF9maXRfZGVtbyIs
 
 </div>
 <script type="webr-2-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSVAgKGRlbW9uc3RyYXRpb24pIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJ6aXBfZml0X2RlbW8ifSwiY29kZSI6InppcF9maXQgPC0gemVyb2luZmwodXNlcyB+IGdyb3VwICsgcGVlcl91c2UgKyB0b2JhY2NvIHwgZ3JvdXAgKyBwZWVyX3VzZSxcbiAgICAgICAgICAgICAgICAgICAgZGF0YSA9IGNhbm5hYmlzKVxuc3VtbWFyeSh6aXBfZml0KSJ9
+eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSVAgKGRlbW9uc3RyYXRpb24pIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJ6aXBfZml0X2RlbW8ifSwiY29kZSI6InppcF9maXQgPC0gemVyb2luZmwodXNlcyB+IGdyb3VwICsgcGVlcl91c2UgKyB0b2JhY2NvIHwgZ3JvdXAgKyBwZWVyX3VzZSxcbiAgICAgICAgICAgICAgICAgICAgZGF0YSA9IGNhbm5hYmlzKVxuc3VtbWFyeSh6aXBfZml0KVxuXG4jIFJhdGUgcmF0aW9zIGZvciB0aGUgY291bnQgcGFydCBhbmQgb2RkcyByYXRpb3MgZm9yIHRoZSB6ZXJvIHBhcnRcbmV4cChjb2VmKHppcF9maXQsIG1vZGVsID0gXCJjb3VudFwiKSlcbmV4cChjb2VmKHppcF9maXQsIG1vZGVsID0gXCJ6ZXJvXCIpKSJ9
 </script>
 </div>
 </div>
-<p>The output has two blocks. <strong>Count model coefficients</strong> use a log link. <strong>Zero-inflation model coefficients</strong> use a logit link.</p>
+<p>The output has two blocks. <strong>Count model coefficients</strong> use a log link, so exponentiating them gives rate ratios. <strong>Zero-inflation model coefficients</strong> use a logit link, so exponentiating them gives odds ratios for being a structural zero.</p>
+<p><strong>Pause and interpret.</strong> Check the two parts of the ZIP output. Are any predictors significant in the zero part? What about the count part? How would you interpret these findings?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Zero part.</strong> Participants whose friends use cannabis have lower odds of being a structural zero (OR = 0.49, p = .04). The treatment effect is marginal (OR = 1.93, p = .056), suggesting that intervention participants may be more likely to be structural zeros.</p>
+<p><strong>Count part.</strong> All three predictors are significant. The intervention is linked to fewer expected uses (RR = 0.62), while peer use (RR = 1.71) and tobacco use (RR = 1.62) are linked to more.</p>
+<p><strong>A caution.</strong> The ZIP’s count part is still Poisson. Practice 3.2 showed these counts are heavily overdispersed, so the count-part standard errors are likely too small and its p-values too optimistic. This is one reason to compare models before trusting any one of them.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-2.-your-turn-switch-to-zinb" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-your-turn-switch-to-zinb">Step 2. Your turn, switch to ZINB</h2>
@@ -155,7 +185,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSU5CIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhl
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="zinb_your_own">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -164,7 +194,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSU5CIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhl
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>After the <code>|</code>, write <code>group + peer_use</code>. The <code>dist</code> value is <code>"negbin"</code>.</p>
 </div>
@@ -173,7 +203,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSU5CIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhl
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="zinb_your_own">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -182,7 +212,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSU5CIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhl
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>my_zinb <span class="ot">&lt;-</span> <span class="fu">zeroinfl</span>(uses <span class="sc">~</span> group <span class="sc">+</span> peer_use <span class="sc">+</span> tobacco <span class="sc">|</span> group <span class="sc">+</span> peer_use,</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">data =</span> cannabis, <span class="at">dist =</span> <span class="st">"negbin"</span>)</span>
@@ -191,7 +221,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSU5CIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhl
 </div>
 </div>
 </div>
-<p>There is now a <code>Log(theta)</code> row in the count block. That is the dispersion parameter. Now look at the zero-inflation block. Every standard error is about 1.5 on the log-odds scale and no p-value is below .1. The model can’t find a group of people who never use.</p>
+<p><strong>Pause and interpret.</strong> Which rows belong to the zero part and which to the count part? Compare the zero part with the ZIP’s in Step 1. What happened to the standard errors and p-values, and what does that suggest about structural zeros in these data?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The “Zero-inflation model coefficients” block is the zero part, from the predictors after the <code>|</code>. The “Count model coefficients” block is the count part, and it now includes a <code>Log(theta)</code> row, the dispersion parameter.</p>
+<p>In the ZINB’s zero part, every standard error is about 1.5 on the log-odds scale, five times the ZIP’s, and no p-value is below .1. Once the count part can be overdispersed, the model no longer finds a group of people who never use. The ZIP’s “structural zeros” were mostly zeros that an overdispersed count distribution produces on its own. That fits the design, since everyone in this sample used cannabis in the past year.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-3.-your-turn-compare-the-fits" class="level2">
 <h2 class="anchored" data-anchor-id="step-3.-your-turn-compare-the-fits">Step 3. Your turn, compare the fits</h2>
@@ -208,7 +255,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBSUMgZm9yIE5CLCBaSVAsIGFuZCBaSU5CIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="compare_zi">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -217,7 +264,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBSUMgZm9yIE5CLCBaSVAsIGFuZCBaSU5CIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The function is <code>AIC</code>.</p>
 </div>
@@ -226,7 +273,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBSUMgZm9yIE5CLCBaSVAsIGFuZCBaSU5CIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="compare_zi">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -235,7 +282,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBSUMgZm9yIE5CLCBaSVAsIGFuZCBaSU5CIiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(nb_fit, zip_fit, zinb_fit)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># NB about 980, ZIP about 1299, ZINB about 984</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -243,7 +290,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBSUMgZm9yIE5CLCBaSVAsIGFuZCBaSU5CIiwiZWRpdCI6dHJ1ZSwi
 </div>
 </div>
 </div>
-<p>The ZIP fits far worse than the negative binomial. Handling the zeros without handling overdispersion among users is not enough. The ZINB handles both, but its three extra parameters buy nothing, and its AIC is about 5 points higher than the NB’s.</p>
+<p><strong>Pause and interpret.</strong> Rank the three models by AIC. Why does the ZIP do so badly? Why doesn’t the ZINB beat the NB, even though it has more parameters?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The NB is best (about 980), then the ZINB (about 984), then the ZIP (about 1299). The ZIP handles the zeros but not the overdispersion among people who use, and that costs it more than 300 AIC points. The ZINB handles both, but its three zero-part parameters don’t improve the likelihood enough to pay their penalty, so its AIC ends up about 5 points higher than the NB’s.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-4.-your-turn-a-hurdle-model" class="level2">
 <h2 class="anchored" data-anchor-id="step-4.-your-turn-a-hurdle-model">Step 4. Your turn, a hurdle model</h2>
@@ -260,7 +323,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBodXJkbGUgTkIiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="hurdle_fit">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -269,7 +332,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBodXJkbGUgTkIiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The function is <code>hurdle</code>.</p>
 </div>
@@ -278,7 +341,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBodXJkbGUgTkIiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="hurdle_fit">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -287,7 +350,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBodXJkbGUgTkIiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>my_hnb <span class="ot">&lt;-</span> <span class="fu">hurdle</span>(uses <span class="sc">~</span> group <span class="sc">+</span> peer_use <span class="sc">+</span> tobacco <span class="sc">|</span> group <span class="sc">+</span> peer_use,</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">data =</span> cannabis, <span class="at">dist =</span> <span class="st">"negbin"</span>)</span>
@@ -297,7 +360,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBodXJkbGUgTkIiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 </div>
 </div>
-<p>Compare the sign of <code>grouptreat</code> in the hurdle’s zero block with the ZIP’s in Step 1. In the ZIP it is positive, because that part models the odds of being an <em>always zero</em>. In the hurdle it is negative, because that part models the odds of <em>any</em> use. Both point the same way, toward fewer people using at all this month.</p>
+<p><strong>Pause and interpret.</strong> Compare the sign of <code>grouptreat</code> in the hurdle’s zero block with its sign in the ZIP’s zero block (Step 1). Why are they opposite? Do the two models disagree about the intervention?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In the ZIP the treatment coefficient in the zero part is positive, because that part models the odds of being an <em>always zero</em>. In the hurdle it is negative, because that part models the odds of <em>any</em> use. The two models model opposite events, so the signs flip. They agree in substance. Both point toward fewer intervention participants using at all this month.</p>
+<p>The hurdle NB’s AIC (about 983) is close to the NB’s (about 980) but still higher.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-5.-your-turn-read-the-hurdles-two-parts" class="level2">
 <h2 class="anchored" data-anchor-id="step-5.-your-turn-read-the-hurdles-two-parts">Step 5. Your turn, read the hurdle’s two parts</h2>
@@ -314,7 +394,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvcyBhbmQgcmF0ZSByYXRpb3MgZnJvbSB0aGUgaHVy
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="hurdle_parts">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -323,7 +403,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvcyBhbmQgcmF0ZSByYXRpb3MgZnJvbSB0aGUgaHVy
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The parts are called <code>"zero"</code> and <code>"count"</code>.</p>
 </div>
@@ -332,7 +412,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvcyBhbmQgcmF0ZSByYXRpb3MgZnJvbSB0aGUgaHVy
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="hurdle_parts">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -341,7 +421,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvcyBhbmQgcmF0ZSByYXRpb3MgZnJvbSB0aGUgaHVy
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(hnb_fit, <span class="at">model =</span> <span class="st">"zero"</span>))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># grouptreat about 0.48, peer_useTRUE about 2.23</span></span>
@@ -351,43 +431,22 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPZGRzIHJhdGlvcyBhbmQgcmF0ZSByYXRpb3MgZnJvbSB0aGUgaHVy
 </div>
 </div>
 </div>
-<p>The intervention roughly halved the odds of any use this month (OR ≈ 0.48). Among participants who did use, it was linked to about 44% fewer occasions (RR ≈ 0.56). Friends’ use raised both the odds of any use and the amount.</p>
-<div class="callout callout-style-simple callout-tip">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>What to notice.</strong> The hurdle model tells a sensible two-part story, and it fits nearly as well as the NB. Its extra parameters still don’t improve the fit, though. When a one-part model describes the data as well, Section 5 will favor the simpler model unless the research question needs the two-part breakdown.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>In the ZINB summary, which pieces belong to the zero part and which to the count part?</li>
-<li>The ZINB’s zero part had very large standard errors. What does that suggest about structural zeros in these data?</li>
-<li>For your own outcome, which predictors would you put in the zero part of a zero-inflated or hurdle model, and why?</li>
-</ol>
+<p><strong>Pause and interpret.</strong> In plain language, what does the hurdle model say the intervention did? Then think about your own research. Which predictors would you put in the zero part of a zero-inflated or hurdle model, and why?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>The zero part is the “Zero-inflation model coefficients” block, after the <code>|</code> in the formula. The count part is the “Count model coefficients” block, including <code>Log(theta)</code>.</li>
-<li>The data contain little information about an always-zero group, which fits a design in which everyone used cannabis in the past year.</li>
-<li>Answers will vary. Put a predictor in the zero part when you expect it to affect whether someone engages at all, such as abstinence-related beliefs or access, rather than how much they use.</li>
-</ol>
+<p>The intervention roughly halved the odds of any use this month (OR ≈ 0.48). Among participants who did use, it was linked to about 44% fewer occasions (RR ≈ 0.56). Friends’ use raised both the odds of any use and the amount.</p>
+<p>That is a sensible two-part story, and the hurdle fits nearly as well as the NB. Its extra parameters still don’t improve the fit, so Section 5 will favor the simpler NB unless the research question needs the two-part breakdown.</p>
+<p>For your own work, put a predictor in the zero part when you expect it to affect whether someone engages at all, such as abstinence goals or access, rather than how much they use.</p>
 </div>
 </div>
 </div>

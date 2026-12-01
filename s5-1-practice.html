@@ -158,20 +158,26 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBSUMgYW5kIEJJQyBhY3Jvc3MgbW9kZWxzIiwiZWRpdCI6dHJ1ZSwi
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(pois_fit, nb_fit, zip_fit, zinb_fit, hnb_fit)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">BIC</span>(pois_fit, nb_fit, zip_fit, zinb_fit, hnb_fit)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The negative binomial is lowest on both.</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># AIC is about 980 for the NB, 983 for the hurdle NB, and 984 for the ZINB.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">BIC</span>(pois_fit, nb_fit, zip_fit, zinb_fit, hnb_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip">
-<div class="callout-body d-flex">
+<p><strong>Pause and interpret.</strong> Rank the five models on AIC and on BIC. Which model would you report? Why don’t the ZINB and the hurdle NB win, even though they are more flexible? How does your answer compare with the reading’s conclusion for the drinking data?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<div class="callout-body-container">
-<p><strong>What to notice.</strong> The negative binomial wins on both criteria. The ZINB and hurdle NB come within a few AIC points, but they add three parameters each and don’t improve the fit. BIC, which penalizes extra parameters more heavily, puts them 13 to 15 points behind. The ZIP beats the Poisson but falls far behind every model that handles overdispersion.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The negative binomial is lowest on both. On AIC it is about 980, with the hurdle NB at about 983 and the ZINB at about 984. BIC, which penalizes extra parameters more heavily, puts those two 13 to 15 points behind. The ZIP beats the Poisson but falls far behind every model that handles overdispersion.</p>
+<p>The ZINB and hurdle NB add three parameters each without improving the fit enough to pay for them. The study design agrees, since everyone used cannabis in the past year. Report the negative binomial.</p>
 <p>The reading’s drinking data pointed to a ZINB. These data point to the negative binomial. The workflow is the same in both cases, and the data decide where it ends.</p>
 </div>
 </div>

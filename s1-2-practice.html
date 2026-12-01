@@ -121,7 +121,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImJhcmVfcGxvdCIsImxh
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>How to use this page.</strong> The grey boxes are live R. Edit the code and press <strong>Run Code</strong> to run it in your browser. Nothing is installed or saved, so experiment freely.</p>
+<p><strong>How to use this page.</strong> The grey boxes are live R. Edit the code and press <strong>Run Code</strong> to run it in your browser. Nothing is installed or saved, so experiment freely. After some steps, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through before you open the suggested answer.</p>
 </div>
 </div>
 </div>
@@ -237,7 +237,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJQbG90IGNvdW50cyB3aXRoIGxhbWJkYSA9IDIwIiwiZWRpdCI6dHJ1
 </div>
 </div>
 </div>
-<p>Compare this plot with the λ = 3 plot. The whole distribution slid to the right, <strong>and</strong> it got wider. The variance you printed should be near 20, not near 3. That widening is the mean–variance link.</p>
+<p><strong>Pause and interpret.</strong> Compare this plot with the λ = 3 plot. What changed besides the location? How does the variance you printed compare with its mean?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The whole distribution slid to the right, <strong>and</strong> it got wider. The variance should be near 20, close to its own mean, not near 3. That widening is the mean–variance link.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-5.-see-them-side-by-side" class="level2">
 <h2 class="anchored" data-anchor-id="step-5.-see-them-side-by-side">Step 5. See them side by side</h2>
@@ -253,7 +269,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGb3VyIGxhbWJkYXMsIHNpZGUgYnkgc2lkZSIsImVkaXQiOnRydWUs
 </div>
 </div>
 <p>The new piece is <code>facet_wrap(~ lambda, scales = "free")</code>. It draws one panel per <code>lambda</code> label, and <code>scales = "free"</code> lets each panel set its own axis range so every shape is visible. In the <code>data.frame</code> statement, we made <code>lambda</code> a <code>factor</code> to preserve the numeric order of the lambdas.</p>
-<p>At λ = 1 about nine in ten values are 0, 1, or 2, and the shape is strongly right-skewed. By λ = 20 the distribution is wide and nearly symmetric.</p>
+<p><strong>Pause and interpret.</strong> Which panel looks most skewed, and which looks most symmetric? Why would a small mean produce more skew? What would OLS’s constant-variance assumption predict about the four panels?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>At λ = 1 about nine in ten values are 0, 1, or 2, and the shape is strongly right-skewed. By λ = 20 the distribution is wide and nearly symmetric. With a small mean, counts pile up against zero and can only spread to the right. With a large mean, zero is far away, so the counts spread about evenly in both directions.</p>
+<p>OLS would expect the same spread in every panel. Instead, the spread grows with the mean.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-6.-play-around" class="level2">
 <h2 class="anchored" data-anchor-id="step-6.-play-around">Step 6. Play around</h2>
@@ -268,44 +301,20 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDaGFuZ2UgdGhlc2UgYW5kIHJ1biBhZ2FpbiIsImVkaXQiOnRydWUs
 </script>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>What to notice.</strong> Whatever values you choose, each panel’s spread tracks its average. A Poisson count can’t have a big mean and a small spread. That single fact is why count data need their own models.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>When you drew counts with λ = 3 and then λ = 20, how did each variance compare to its mean?</li>
-<li>Why did the λ = 1 panel look skewed while the λ = 20 panel looked nearly symmetric?</li>
-<li>Could you produce a Poisson sample with a large mean and a small spread? Why or why not?</li>
-<li>What would OLS’s constant-variance assumption predict about the four panels?</li>
-</ol>
+<p><strong>Pause and interpret.</strong> Can you find values of λ that give a large mean and a small spread? Why or why not?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>Each variance was close to its own mean, about 3 for λ = 3 and about 20 for λ = 20.</li>
-<li>With a small mean, counts pile up against zero and can only spread to the right. With a large mean, zero is far away, so the counts spread about evenly in both directions.</li>
-<li>No.&nbsp;A Poisson variance equals its mean, so a large mean always comes with a large spread.</li>
-<li>The same spread in every panel. Instead, the spread grows with the mean.</li>
-</ol>
+<p>No.&nbsp;Whatever values you choose, each panel’s spread tracks its average, because a Poisson variance equals its mean. A Poisson count can’t have a big mean and a small spread. That single fact is why count data need their own models.</p>
 </div>
 </div>
 </div>

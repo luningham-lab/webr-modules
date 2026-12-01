@@ -125,6 +125,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImZ1bGxfZXhwbG9yZSIs
 </script>
 </div>
 <p><em>The grey boxes are live R. Work through the steps in order. Each box has the models from earlier steps preloaded, so a mistake in one step won’t block the next. Each step has a hint and a solution, but try it yourself first. If the boxes don’t load, the <code>pscl</code> package may not be available in your browser. Copy the code into a local R session instead.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Decide before you open the suggested answer. Practice reading every model you fit, but save conclusions about individual effects for Step 5, after you have chosen a model.</em></p>
 <section id="the-study" class="level2">
 <h2 class="anchored" data-anchor-id="the-study">The study</h2>
 <p>You are analyzing the cannabis use trial from the Section 3 and 4 practice pages. Two hundred young adults who all used cannabis in the past year were randomized to a brief intervention (<code>treat</code>) or no intervention (<code>control</code>). The outcome, <code>uses</code>, is the number of occasions of use in the past 30 days. <code>peer_use</code> and <code>tobacco</code> are covariates.</p>
@@ -196,6 +197,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDE6IEV4cGxvcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 </div>
 </div>
+<p><strong>Pause and interpret.</strong> What do the plot and the numbers suggest about overdispersion and about zeros? What does the study design suggest about where the zeros come from?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The variance (about 35) is more than eight times the mean (about 4.2), which already suggests overdispersion. About 28% of participants reported no use, and the intervention group’s distribution sits lower. Because everyone used cannabis in the past year, a zero means a month without use rather than a non-user, so structural zeros seem unlikely.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-2.-fit-a-poisson-and-check-assumptions" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-fit-a-poisson-and-check-assumptions">Step 2. Fit a Poisson and check assumptions</h2>
@@ -212,7 +230,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDI6IFBvaXNzb24gYW5kIGRpYWdub3N0aWNzIiwiZWRpdCI6
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="full_check">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -221,7 +239,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDI6IFBvaXNzb24gYW5kIGRpYWdub3N0aWNzIiwiZWRpdCI6
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The formula is <code>uses ~ group + peer_use + tobacco</code>.</p>
 </div>
@@ -230,7 +248,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDI6IFBvaXNzb24gYW5kIGRpYWdub3N0aWNzIiwiZWRpdCI6
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="full_check">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -239,13 +257,31 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDI6IFBvaXNzb24gYW5kIGRpYWdub3N0aWNzIiwiZWRpdCI6
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>my_pois <span class="ot">&lt;-</span> <span class="fu">glm</span>(uses <span class="sc">~</span> group <span class="sc">+</span> peer_use <span class="sc">+</span> tobacco,</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> cannabis, <span class="at">family =</span> poisson)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">check_overdispersion</span>(my_pois)   <span class="co"># dispersion ratio about 6.1</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">check_zeroinflation</span>(my_pois)    <span class="co"># about 11 zeros predicted vs. 56 observed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</div>
+</div>
+</div>
+<p><strong>Pause and interpret.</strong> What do the two checks tell you? Is this where the evidence first points away from the Poisson model? Does the zero-inflation result prove there are structural zeros?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The dispersion ratio is about 6.1 (p &lt; .001), and the Poisson predicts about 11 zeros against 56 observed. Both checks reject the Poisson, though Step 1 had already hinted at the problem.</p>
+<p>The zero result does not prove there are structural zeros. A Poisson model that is overdispersed will also predict too few zeros. The next step checks whether the negative binomial alone accounts for them.</p>
 </div>
 </div>
 </div>
@@ -265,7 +301,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDM6IEFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwi
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="full_alt">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -274,7 +310,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDM6IEFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The NB uses <code>uses ~ group + peer_use + tobacco</code>. Both two-part models use <code>uses ~ group + peer_use + tobacco | group + peer_use</code>.</p>
 </div>
@@ -283,7 +319,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDM6IEFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwi
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="full_alt">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -292,7 +328,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDM6IEFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>my_nb   <span class="ot">&lt;-</span> <span class="fu">glm.nb</span>(uses <span class="sc">~</span> group <span class="sc">+</span> peer_use <span class="sc">+</span> tobacco, <span class="at">data =</span> cannabis)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">check_zeroinflation</span>(my_nb)   <span class="co"># 55 predicted vs. 56 observed, ratio 0.98</span></span>
@@ -302,6 +338,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDM6IEFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwi
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>my_hnb  <span class="ot">&lt;-</span> <span class="fu">hurdle</span>(uses <span class="sc">~</span> group <span class="sc">+</span> peer_use <span class="sc">+</span> tobacco <span class="sc">|</span> group <span class="sc">+</span> peer_use,</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> cannabis, <span class="at">dist =</span> <span class="st">"negbin"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</div>
+</div>
+</div>
+<p><strong>Pause and interpret.</strong> Does the negative binomial account for the zeros? What does that suggest about whether the two-part models will be needed?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Yes. It predicts 55 zeros against 56 observed, a ratio of 0.98. The missing zeros were a symptom of overdispersion, so the two-part models will probably not improve the fit. Step 4 checks.</p>
 </div>
 </div>
 </div>
@@ -321,7 +374,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDQ6IENvbXBhcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="full_compare">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -330,7 +383,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDQ6IENvbXBhcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Pass all four models to <code>AIC()</code>. Try <code>BIC()</code> as well.</p>
 </div>
@@ -339,7 +392,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDQ6IENvbXBhcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="full_compare">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -348,12 +401,29 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDQ6IENvbXBhcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(my_pois, my_nb, my_zinb, my_hnb)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">BIC</span>(my_pois, my_nb, my_zinb, my_hnb)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The negative binomial is lowest on both</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</div>
+</div>
+</div>
+<p><strong>Pause and interpret.</strong> Which model would you choose? The ZINB and hurdle NB fit only slightly worse than the negative binomial. What else, besides AIC and BIC, supports your choice?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The negative binomial, which is lowest on both AIC and BIC. The study design also supports it. Everyone used cannabis in the past year, so there is no reason to expect a group who never uses, and the negative binomial already predicts the observed number of zeros almost exactly.</p>
 </div>
 </div>
 </div>
@@ -373,7 +443,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDU6IEludGVycHJldCIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="full_interpret">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -382,7 +452,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDU6IEludGVycHJldCIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Use <code>my_nb</code> in both blanks.</p>
 </div>
@@ -391,7 +461,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDU6IEludGVycHJldCIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="full_interpret">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -400,7 +470,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDU6IEludGVycHJldCIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(my_nb, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># grouptreat about 0.52 (95% CI 0.36 to 0.75)</span></span>
@@ -411,33 +481,21 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDU6IEludGVycHJldCIsImVkaXQiOnRydWUsImV2YWwiOnRy
 </div>
 </div>
 </div>
-<p>The intervention roughly halved the expected number of occasions of use, from about 5.6 to about 2.9 in 30 days. Peer use and tobacco use were each linked to more frequent use.</p>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>At which step did the evidence first point away from the Poisson model?</li>
-<li>The ZINB and hurdle NB fit only slightly worse than the negative binomial. What else, besides AIC and BIC, supports choosing the negative binomial here?</li>
-<li>Write one sentence describing the intervention effect that a clinician would understand. You will do the same in the module assignment.</li>
-</ol>
+<p><strong>Pause and interpret.</strong> Interpret each rate ratio. Then write one sentence describing the intervention effect that a clinician would understand. You will do the same in the module assignment.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>At Step 1. A variance more than eight times the mean already suggested overdispersion, and Step 2 confirmed it.</li>
-<li>The study design. Everyone used cannabis in the past year, so there is no reason to expect a group who never uses. The negative binomial also predicted the observed number of zeros almost exactly.</li>
-<li>One version reads, “Participants who received the intervention used cannabis about half as often in the following month, about 3 occasions compared with about 6 (difference 2.7, 95% CI 1.1 to 4.2).”</li>
-</ol>
+<p>The intervention roughly halved the expected number of occasions of use (RR ≈ 0.52, 95% CI 0.36 to 0.75), from about 5.6 to about 2.9 in 30 days. Having friends who use (RR ≈ 2.07) and using tobacco (RR ≈ 1.71) were each linked to more frequent use.</p>
+<p>One version for a clinician reads, “Participants who received the intervention used cannabis about half as often in the following month, about 3 occasions compared with about 6 (difference 2.7, 95% CI 1.1 to 4.2).”</p>
 </div>
 </div>
 </div>

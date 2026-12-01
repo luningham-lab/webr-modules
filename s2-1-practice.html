@@ -108,6 +108,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><em>The grey boxes are live R. Edit the code and press <strong>Run Code</strong> to run it in your browser.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through before you open the suggested answer.</em></p>
 <section id="step-1.-exponentiate-a-coefficient" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-exponentiate-a-coefficient">Step 1. Exponentiate a coefficient</h2>
 <p>Poisson coefficients are on the log scale. <code>exp()</code> converts a coefficient into a rate ratio. Run this box to convert β = −0.51.</p>
@@ -193,6 +194,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJDb252ZXJ0IGJldGEgPSAwLjY5IGFuZCBiZXRhID0gLTAuNjkiLCJl
 </div>
 </div>
 </div>
+<p><strong>Pause and interpret.</strong> β = 0.69 and β = −0.69 are the same size. How do their rate ratios compare? Why are their percent changes (+99% and −50%) so different?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>β = 0.69 gives a rate ratio of about 2, so the expected count doubles. β = −0.69 gives about 0.5, so the expected count is cut in half. Flipping the sign of a coefficient flips the direction of the change but keeps its size as a ratio, twice as many one way and half as many the other. The percent changes look lopsided because they measure the change on an additive scale. On the count scale, effects multiply rather than add.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-4.-going-the-other-way" class="level2">
 <h2 class="anchored" data-anchor-id="step-4.-going-the-other-way">Step 4. Going the other way</h2>
@@ -209,7 +227,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvIHRvIGNvZWZmaWNpZW50IiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="back_to_log">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -218,7 +236,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvIHRvIGNvZWZmaWNpZW50IiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Put the rate ratio, <code>0.80</code>, inside <code>log()</code>.</p>
 </div>
@@ -227,7 +245,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvIHRvIGNvZWZmaWNpZW50IiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="back_to_log">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -236,20 +254,27 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSYXRlIHJhdGlvIHRvIGNvZWZmaWNpZW50IiwiZWRpdCI6dHJ1ZSwi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(<span class="fl">0.80</span>)   <span class="co"># about -0.22</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-tip">
-<div class="callout-body d-flex">
+<p><strong>Pause and interpret.</strong> A rate ratio of 0.80 corresponds to β ≈ −0.22. Without running code, what rate ratio would β = +0.22 give? Check your guess with <code>exp(0.22)</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<div class="callout-body-container">
-<p><strong>What to notice.</strong> In Step 3, β = 0.69 gave a rate ratio of about 2, so the expected count doubles. β = −0.69 gave about 0.5, so the expected count is cut in half. Flipping the sign of a coefficient flips the direction of the change but keeps its size as a ratio, twice as many one way and half as many the other. That is also why the percent changes look lopsided (+99% and −50%) even though the two coefficients are the same size. On the count scale, effects multiply rather than add.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>About 1.25, a 25% increase. Flipping the sign inverts the ratio, and 1 / 0.80 = 1.25.</p>
 </div>
 </div>
 </div>

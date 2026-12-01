@@ -122,6 +122,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImRldmlhbmNlX2RlbW8i
 </script>
 </div>
 <p><em>The grey boxes are live R. This page uses the smoking cessation trial from Practice 2.2. The data and three models are loaded for every box. <code>fit0</code> has no predictors, <code>fit1</code> uses <code>group</code>, and <code>fit2</code> adds <code>years_smoked</code>.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through before you open the suggested answer.</em></p>
 <section id="step-1.-compare-nested-models" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-compare-nested-models">Step 1. Compare nested models</h2>
 <p>Compare the intercept-only model with <code>fit1</code> using a chi-square test on the deviance.</p>
@@ -135,7 +136,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJMaWtlbGlob29kIHJhdGlvIChkZXZpYW5jZSkgdGVzdCIsImVkaXQi
 </script>
 </div>
 </div>
-<p>The <code>Deviance</code> column is the drop in deviance from adding <code>group</code>, about 46 on 1 degree of freedom. The small p-value says the model with <code>group</code> fits significantly better than a model with no predictors.</p>
+<p>The <code>Deviance</code> column in the second row is the drop in deviance from adding <code>group</code>, and <code>Pr(&gt;Chi)</code> is its p-value.</p>
+<p><strong>Pause and interpret.</strong> How large is the drop in deviance, and on how many degrees of freedom? What does the p-value say about <code>group</code>? What would a non-significant result have told you?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The deviance drops by about 46 on 1 degree of freedom, with p &lt; .001. The model with <code>group</code> fits significantly better than a model with no predictors. A non-significant result would have meant that adding <code>group</code> didn’t improve the fit beyond the overall mean, so the data would give no evidence of a group difference.</p>
+</div>
+</div>
+</div>
 <p><strong>Your turn.</strong> Does adding <code>years_smoked</code> improve on <code>fit1</code>? Fill in the two models, simpler one first.</p>
 <div class="cell" data-exercise="deviance_your_own" data-caption="Does years smoked improve the fit?">
 <div>
@@ -149,7 +167,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEb2VzIHllYXJzIHNtb2tlZCBpbXByb3ZlIHRoZSBmaXQ/IiwiZWRp
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="deviance_your_own">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -158,7 +176,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEb2VzIHllYXJzIHNtb2tlZCBpbXByb3ZlIHRoZSBmaXQ/IiwiZWRp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The simpler model is <code>fit1</code>, and the model that adds <code>years_smoked</code> is <code>fit2</code>.</p>
 </div>
@@ -167,7 +185,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEb2VzIHllYXJzIHNtb2tlZCBpbXByb3ZlIHRoZSBmaXQ/IiwiZWRp
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="deviance_your_own">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -176,7 +194,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEb2VzIHllYXJzIHNtb2tlZCBpbXByb3ZlIHRoZSBmaXQ/IiwiZWRp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit1, fit2, <span class="at">test =</span> <span class="st">"Chisq"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># deviance drops by about 91 on 1 df, p &lt; .001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -184,7 +202,23 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEb2VzIHllYXJzIHNtb2tlZCBpbXByb3ZlIHRoZSBmaXQ/IiwiZWRp
 </div>
 </div>
 </div>
-<p>The deviance drops by about 91 for one added parameter, so years smoked belongs in the model.</p>
+<p><strong>Pause and interpret.</strong> Does adding years smoked improve the fit?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Yes. The deviance drops by about 91 for one added parameter (p &lt; .001), so years smoked belongs in the model.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-2.-check-the-mean-and-variance" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-check-the-mean-and-variance">Step 2. Check the mean and variance</h2>
@@ -201,7 +235,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUs
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="mean_var">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -210,7 +244,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUs
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The functions are <code>mean</code> and <code>var</code>, written without parentheses.</p>
 </div>
@@ -219,7 +253,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUs
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="mean_var">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -228,7 +262,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUs
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(cigs_data<span class="sc">$</span>cigs, cigs_data<span class="sc">$</span>group, mean)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(cigs_data<span class="sc">$</span>cigs, cigs_data<span class="sc">$</span>group, var)</span>
@@ -238,7 +272,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJNZWFuIGFuZCB2YXJpYW5jZSBieSBncm91cCIsImVkaXQiOnRydWUs
 </div>
 </div>
 </div>
+<p><strong>Pause and interpret.</strong> Is the variance close to the mean in each group? What happens to the deviance ratio when years smoked is added, and why? If the control group’s variance had been 30 instead of about 9.5, what would you conclude?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Within each group the variance is somewhat larger than the mean, and the deviance ratio for <code>fit1</code> is about 1.3. Add <code>years_smoked</code> and the ratio falls to about 1.0. Smokers within a group differ in how long they have smoked, and <code>fit1</code> leaves that difference out, so it shows up as extra variation. Once the model includes it, the Poisson assumption looks fine. Section 3 returns to this idea, since differences between people that a model leaves out are one source of overdispersion.</p>
+<p>A variance of 30, about four times the mean, would be far more than a Poisson model allows. That would point to overdispersion.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-3.-look-at-the-residuals" class="level2">
 <h2 class="anchored" data-anchor-id="step-3.-look-at-the-residuals">Step 3. Look at the residuals</h2>
@@ -253,34 +304,22 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJSZXNpZHVhbHMgdnMuIGZpdHRlZCIsImVkaXQiOnRydWUsImV2YWwi
 </script>
 </div>
 </div>
-<p>You want the points spread evenly above and below zero, with a roughly flat smoothed line. The curved bands you see are normal for count data, because the outcome takes only whole-number values. A funnel shape or a clearly bending smoothed line would suggest the model is misspecified.</p>
-<p>These data were simulated from a Poisson distribution, so the checks look good once <code>years_smoked</code> is in the model. In Section 3 you will run the same checks on data where they fail.</p>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>What would a non-significant deviance test have told you about years smoked?</li>
-<li>If the control group’s variance had been 30 instead of about 9.5, what would you conclude?</li>
-<li>Did the residual plot show a funnel or a curve? What would each suggest?</li>
-</ol>
+<p>You want the points spread evenly above and below zero, with a roughly flat smoothed line. The curved bands you see are normal for count data, because the outcome takes only whole-number values.</p>
+<p><strong>Pause and interpret.</strong> Does the plot show a funnel shape or a clearly bending smoothed line? What would each suggest?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>That adding years smoked did not improve the fit beyond what <code>group</code> alone explains, so the simpler model would be preferred.</li>
-<li>A variance about four times the mean is far more than a Poisson model allows. That points to overdispersion, the topic of Section 3.</li>
-<li>Neither, apart from the whole-number bands. A funnel would suggest the variance grows faster than the model expects. A curve would suggest a missing predictor or the wrong functional form.</li>
-</ol>
+<p>Neither, apart from the whole-number bands. A funnel would suggest the variance grows faster than the model expects. A bending line would suggest a missing predictor or the wrong functional form.</p>
+<p>These data were simulated from a Poisson distribution, so the checks look good once <code>years_smoked</code> is in the model. In Section 3 you will run the same checks on data where they fail.</p>
 </div>
 </div>
 </div>

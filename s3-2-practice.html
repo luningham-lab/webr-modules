@@ -119,6 +119,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbImZpdF9wb2lzc29uIiwi
 </script>
 </div>
 <p><em>The grey boxes are live R. This page uses the cannabis use data from Practice 3.1, which load for every box. A Poisson model with all three predictors is also loaded as <code>pois_fit</code>, so each box works even if you skip a step.</em></p>
+<p><em>After each step, a <strong>Pause and interpret</strong> prompt asks what the output means. Think it through before you open the suggested answer.</em></p>
 <section id="step-0.-fit-the-poisson-model" class="level2">
 <h2 class="anchored" data-anchor-id="step-0.-fit-the-poisson-model">Step 0. Fit the Poisson model</h2>
 <p>Before checking for overdispersion, fit a Poisson model. Fill in the blanks to model <code>uses</code> using <code>group</code>, <code>peer_use</code>, and <code>tobacco</code>, then look at the summary. Near the bottom, find the residual deviance and its degrees of freedom. You will use them in Step 2.</p>
@@ -171,6 +172,24 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgdGhlIFBvaXNzb24gbW9kZWwiLCJlZGl0Ijp0cnVlLCJldmFs
 </div>
 </div>
 </div>
+<p><strong>Pause and interpret.</strong> If you took this model at face value, what would you conclude about each predictor? Now compare the residual deviance with its degrees of freedom. Should you take the model at face value?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>At face value, every predictor is highly significant. The intervention lowers expected uses, and peer use and tobacco use raise them, all with p-values far below .001.</p>
+<p>But the residual deviance (about 1071) is more than five times its degrees of freedom (196). A Poisson model that fits should have a deviance near its degrees of freedom. Hold those p-values loosely until the checks below are done.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-1.-the-formal-test" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-the-formal-test">Step 1. The formal test</h2>
@@ -187,7 +206,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyZGlzcGVyc2lvbiB0ZXN0IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="detect_demo">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -196,7 +215,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyZGlzcGVyc2lvbiB0ZXN0IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>The function is <code>check_overdispersion</code>.</p>
 </div>
@@ -205,7 +224,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyZGlzcGVyc2lvbiB0ZXN0IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="webr-ojs-exercise exercise-solution d-none" data-exercise="detect_demo">
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -214,14 +233,30 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJPdmVyZGlzcGVyc2lvbiB0ZXN0IiwiZWRpdCI6dHJ1ZSwiZXZhbCI6
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">check_overdispersion</span>(pois_fit)   <span class="co"># dispersion ratio about 6.1, p &lt; .001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p>A dispersion ratio well above 1, with a small p-value, confirms overdispersion. A ratio near 6 means the outcome varies about six times as much as the Poisson model allows.</p>
+<p><strong>Pause and interpret.</strong> What is the dispersion ratio, and what does it mean in plain terms? Is the overdispersion statistically significant?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Suggested answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The ratio is about 6.1, with p &lt; .001. The outcome varies about six times as much as the Poisson model allows, given the predictors. That is clear overdispersion.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="step-2.-the-ratios-by-hand" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-the-ratios-by-hand">Step 2. The ratios by hand</h2>
@@ -236,32 +271,22 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJEaXNwZXJzaW9uIHJhdGlvcyBieSBoYW5kIiwiZWRpdCI6dHJ1ZSwi
 </script>
 </div>
 </div>
-<p>Both ratios are far above 1. They differ (about 5.5 and 6.1) because they measure the leftover variation in slightly different ways. The Pearson version is the one <code>check_overdispersion()</code> tests, so that is the number to report.</p>
-<p>Compare these with the smoking trial in Practice 2.3, where the deviance ratio was about 1.0 once years smoked was in the model. Here, the model already includes every predictor in the data, and the ratio is still near 6.</p>
-</section>
-<section id="after-the-exercise" class="level2">
-<h2 class="anchored" data-anchor-id="after-the-exercise">After the exercise</h2>
-<p>Think these through before you move on.</p>
-<ol type="1">
-<li>The Poisson standard errors assume a dispersion ratio of 1. If the true ratio is about 6, are those standard errors too small or too large?</li>
-<li>Every predictor in the Poisson summary has a tiny p-value. Why should you distrust them here?</li>
-</ol>
+<p><strong>Pause and interpret.</strong> Why do the two ratios differ, and which one should you report? The Poisson standard errors assume a ratio of 1. If the true ratio is about 6, are they too small or too large? Compare with the smoking trial in Practice 2.3, where the ratio fell to about 1.0 once years smoked was added. Could adding a predictor fix the problem here?</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Suggested answers
+<span class="screen-reader-only">Note</span>Suggested answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>Too small. Roughly, the standard errors should be inflated by the square root of the ratio, about 2.5 times.</li>
-<li>The p-values come from standard errors that ignore the extra variation, so they overstate the evidence. Section 3.3 refits the model in a way that accounts for it.</li>
-</ol>
+<p>The deviance ratio (about 5.5) and the Pearson ratio (about 6.1) measure the leftover variation in slightly different ways. The Pearson version is the one <code>check_overdispersion()</code> tests, so that is the number to report.</p>
+<p>The Poisson standard errors are too small. Roughly, they should be inflated by the square root of the ratio, about 2.5 times, so the p-values from Step 0 overstate the evidence.</p>
+<p>This model already includes every predictor in the data, and the ratio is still near 6. Unlike the smoking trial, the extra variation can’t be explained by a predictor we have. Section 3.3 refits the model in a way that accounts for it.</p>
 </div>
 </div>
 </div>
