@@ -1,0 +1,36 @@
+/* Styling for the embedded WebR practice pages.
+   Kept minimal so each page sits cleanly inside a Moodle iframe. */
+
+body {
+  max-width: 1100px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+/* Smaller title, since the Moodle page around the iframe carries the heading */
+#title-block-header .title { font-size: 1.4rem; color: #1b2340; }
+#title-block-header .subtitle { font-size: 1rem; }
+
+/* Give the live code editors a little breathing room */
+.qwebr-editor, .exercise-cell, .cell {
+  margin-block: 1rem;
+}
+
+/* Shrink the live code editor and output font */
+.cm-editor,
+.cm-editor .cm-content,
+.cm-editor .cm-gutters {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.qwebr-output-code-area,
+.qwebr-console,
+.exercise-cell pre,
+pre code,
+pre.sourceCode {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.callout { border-radius: 8px; }

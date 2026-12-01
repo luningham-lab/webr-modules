@@ -1,0 +1,26 @@
+# This repository publishes ONLY what the live pages need (GitHub Pages).
+# Everything else (page sources, Moodle HTML, quiz, scripts, outline) stays local.
+# Rule: ignore everything at the top level, then allow listed items back in.
+
+/*
+
+!/.gitignore
+!/.nojekyll
+
+# Rendered WebR practice pages and their supporting files
+!/s*-practice.html
+!/s*-practice_files/
+!/styles.css
+
+# Data the practice pages read, and its source/credit note
+!/data/
+/data/*
+!/data/drinks2.csv
+!/data/README.md
+
+# Figures that Moodle pages load from GitHub Pages
+!/figures/
+
+# Never publish, even if a rule above changes
+.quarto/
+__pycache__/
