@@ -144,13 +144,13 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImNhcHRpb24iOiJMb2FkIHRoZSBkYXRhIiwiZWRpdCI6dHJ1
 <section id="step-1.-explore" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-explore">Step 1. Explore</h2>
 <p>Plot the distribution of <code>uses</code>. Then look at it separately by <code>group</code>, and compute the mean, the variance, and the share of zeros.</p>
-<div class="cell" data-exercise="full_explore" data-caption="Step 1: Explore">
+<div class="cell" data-exercise="full_explore" data-caption="Step 1, explore">
 <div>
 <div id="webr-3" class="exercise-cell">
 
 </div>
 <script type="webr-3-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDE6IEV4cGxvcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6ImZ1bGxfZXhwbG9yZSJ9LCJjb2RlIjoiIyBQbG90IHRoZSBvdXRjb21lLCB0aGVuIHRyeSBmYWNldGluZyBieSBhIHByZWRpY3RvclxuX19fX19fIn0=
+eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDEsIGV4cGxvcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6ImZ1bGxfZXhwbG9yZSJ9LCJjb2RlIjoiIyBQbG90IHRoZSBvdXRjb21lLCB0aGVuIHRyeSBmYWNldGluZyBieSBhIHByZWRpY3RvclxuX19fX19fIn0=
 </script>
 </div>
 </div>
@@ -218,13 +218,13 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDE6IEV4cGxvcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 <section id="step-2.-fit-a-poisson-and-check-assumptions" class="level2">
 <h2 class="anchored" data-anchor-id="step-2.-fit-a-poisson-and-check-assumptions">Step 2. Fit a Poisson and check assumptions</h2>
 <p>Fit the Poisson model with all three predictors, then run both checks. Decide what each result tells you before moving on.</p>
-<div class="cell" data-exercise="full_check" data-caption="Step 2: Poisson and diagnostics">
+<div class="cell" data-exercise="full_check" data-caption="Step 2, Poisson and diagnostics">
 <div>
 <div id="webr-4" class="exercise-cell">
 
 </div>
 <script type="webr-4-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDI6IFBvaXNzb24gYW5kIGRpYWdub3N0aWNzIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJmdWxsX2NoZWNrIn0sImNvZGUiOiJteV9wb2lzIDwtIGdsbShfX19fX18sIGRhdGEgPSBjYW5uYWJpcywgZmFtaWx5ID0gcG9pc3NvbilcblxuY2hlY2tfb3ZlcmRpc3BlcnNpb24obXlfcG9pcylcbmNoZWNrX3plcm9pbmZsYXRpb24obXlfcG9pcykifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDIsIFBvaXNzb24gYW5kIGRpYWdub3N0aWNzIiwiZWRpdCI6dHJ1ZSwiZXZhbCI6dHJ1ZSwiZXhlcmNpc2UiOiJmdWxsX2NoZWNrIn0sImNvZGUiOiJteV9wb2lzIDwtIGdsbShfX19fX18sIGRhdGEgPSBjYW5uYWJpcywgZmFtaWx5ID0gcG9pc3NvbilcblxuY2hlY2tfb3ZlcmRpc3BlcnNpb24obXlfcG9pcylcbmNoZWNrX3plcm9pbmZsYXRpb24obXlfcG9pcykifQ==
 </script>
 </div>
 </div>
@@ -289,13 +289,13 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDI6IFBvaXNzb24gYW5kIGRpYWdub3N0aWNzIiwiZWRpdCI6
 <section id="step-3.-fit-the-alternatives" class="level2">
 <h2 class="anchored" data-anchor-id="step-3.-fit-the-alternatives">Step 3. Fit the alternatives</h2>
 <p>Step 2 found overdispersion and too few predicted zeros. Fit a negative binomial first, and check its zeros. Then fit a ZINB and a hurdle NB, in case some zeros need a part of their own. Use <code>uses ~ group + peer_use + tobacco</code> for the count part and <code>group + peer_use</code> for the zero part.</p>
-<div class="cell" data-exercise="full_alt" data-caption="Step 3: Alternatives">
+<div class="cell" data-exercise="full_alt" data-caption="Step 3, alternatives">
 <div>
 <div id="webr-5" class="exercise-cell">
 
 </div>
 <script type="webr-5-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDM6IEFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZnVsbF9hbHQifSwiY29kZSI6Im15X25iICAgPC0gZ2xtLm5iKF9fX19fXywgZGF0YSA9IGNhbm5hYmlzKVxuY2hlY2tfemVyb2luZmxhdGlvbihteV9uYilcblxubXlfemluYiA8LSB6ZXJvaW5mbChfX19fX18gfCBfX19fX18sIGRhdGEgPSBjYW5uYWJpcywgZGlzdCA9IFwibmVnYmluXCIpXG5teV9obmIgIDwtIGh1cmRsZShfX19fX18gfCBfX19fX18sIGRhdGEgPSBjYW5uYWJpcywgZGlzdCA9IFwibmVnYmluXCIpIn0=
+eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDMsIGFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZnVsbF9hbHQifSwiY29kZSI6Im15X25iICAgPC0gZ2xtLm5iKF9fX19fXywgZGF0YSA9IGNhbm5hYmlzKVxuY2hlY2tfemVyb2luZmxhdGlvbihteV9uYilcblxubXlfemluYiA8LSB6ZXJvaW5mbChfX19fX18gfCBfX19fX18sIGRhdGEgPSBjYW5uYWJpcywgZGlzdCA9IFwibmVnYmluXCIpXG5teV9obmIgIDwtIGh1cmRsZShfX19fX18gfCBfX19fX18sIGRhdGEgPSBjYW5uYWJpcywgZGlzdCA9IFwibmVnYmluXCIpIn0=
 </script>
 </div>
 </div>
@@ -362,13 +362,13 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDM6IEFsdGVybmF0aXZlcyIsImVkaXQiOnRydWUsImV2YWwi
 <section id="step-4.-compare" class="level2">
 <h2 class="anchored" data-anchor-id="step-4.-compare">Step 4. Compare</h2>
 <p>Compare the four models.</p>
-<div class="cell" data-exercise="full_compare" data-caption="Step 4: Compare">
+<div class="cell" data-exercise="full_compare" data-caption="Step 4, compare">
 <div>
 <div id="webr-6" class="exercise-cell">
 
 </div>
 <script type="webr-6-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDQ6IENvbXBhcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6ImZ1bGxfY29tcGFyZSJ9LCJjb2RlIjoiIyBDb21wYXJlIG15X3BvaXMsIG15X25iLCBteV96aW5iLCBhbmQgbXlfaG5iXG5fX19fX18ifQ==
+eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDQsIGNvbXBhcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6ImZ1bGxfY29tcGFyZSJ9LCJjb2RlIjoiIyBDb21wYXJlIG15X3BvaXMsIG15X25iLCBteV96aW5iLCBhbmQgbXlfaG5iXG5fX19fX18ifQ==
 </script>
 </div>
 </div>
@@ -431,13 +431,13 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDQ6IENvbXBhcmUiLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVl
 <section id="step-5.-interpret" class="level2">
 <h2 class="anchored" data-anchor-id="step-5.-interpret">Step 5. Interpret</h2>
 <p>Pull the rate ratios from your best model. Then use <code>emmeans()</code> with proportional weights to express the intervention effect in occasions of use.</p>
-<div class="cell" data-exercise="full_interpret" data-caption="Step 5: Interpret">
+<div class="cell" data-exercise="full_interpret" data-caption="Step 5, interpret">
 <div>
 <div id="webr-7" class="exercise-cell">
 
 </div>
 <script type="webr-7-contents">
-eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDU6IEludGVycHJldCIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZnVsbF9pbnRlcnByZXQifSwiY29kZSI6InRpZHkoX19fX19fLCBleHBvbmVudGlhdGUgPSBUUlVFLCBjb25mLmludCA9IFRSVUUpXG5cbmVtbSA8LSBlbW1lYW5zKF9fX19fXywgfiBncm91cCwgcmVncmlkID0gXCJyZXNwb25zZVwiLCB3ZWlnaHRzID0gXCJwcm9wb3J0aW9uYWxcIilcbmVtbVxuY29uZmludChwYWlycyhlbW0pKSJ9
+eyJhdHRyIjp7ImNhcHRpb24iOiJTdGVwIDUsIGludGVycHJldCIsImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoiZnVsbF9pbnRlcnByZXQifSwiY29kZSI6InRpZHkoX19fX19fLCBleHBvbmVudGlhdGUgPSBUUlVFLCBjb25mLmludCA9IFRSVUUpXG5cbmVtbSA8LSBlbW1lYW5zKF9fX19fXywgfiBncm91cCwgcmVncmlkID0gXCJyZXNwb25zZVwiLCB3ZWlnaHRzID0gXCJwcm9wb3J0aW9uYWxcIilcbmVtbVxuY29uZmludChwYWlycyhlbW0pKSJ9
 </script>
 </div>
 </div>
