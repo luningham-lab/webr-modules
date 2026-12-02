@@ -269,6 +269,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGb3VyIGxhbWJkYXMsIHNpZGUgYnkgc2lkZSIsImVkaXQiOnRydWUs
 </div>
 </div>
 <p>The new piece is <code>facet_wrap(~ lambda, scales = "free")</code>. It draws one panel per <code>lambda</code> label, and <code>scales = "free"</code> lets each panel set its own axis range so every shape is visible. In the <code>data.frame</code> statement, we made <code>lambda</code> a <code>factor</code> to preserve the numeric order of the lambdas.</p>
+<p>The lines that build <code>sim</code> are helper code, and you don’t need to write code like this yourself. <code>lapply()</code> runs the small function once for each value in <code>lambdas</code>, making a data frame of 500 draws labeled with that λ. <code>do.call(rbind, ...)</code> then stacks the four data frames into one.</p>
 <p><strong>Pause and interpret.</strong> Which panel looks most skewed, and which looks most symmetric? Why would a small mean produce more skew? What would OLS’s constant-variance assumption predict about the four panels?</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">

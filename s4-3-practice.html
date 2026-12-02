@@ -126,7 +126,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjpbInplcm9fb3IiLCJjb3Vu
 <p>In Practice 4.2 the ZINB did not beat the simpler negative binomial. Reading it closely is still useful. It shows what a two-part model looks like when one part has little to say, and how to tell.</p>
 <section id="step-1.-your-turn-odds-ratios-from-the-zero-part" class="level2">
 <h2 class="anchored" data-anchor-id="step-1.-your-turn-odds-ratios-from-the-zero-part">Step 1. Your turn, odds ratios from the zero part</h2>
-<p><code>coef()</code> takes a <code>model</code> argument that picks one part. Exponentiate the zero part’s coefficients to get odds ratios for being a structural zero. The second line gives 95% confidence intervals for every coefficient in both parts. Rows for the zero part start with <code>zero_</code>.</p>
+<p>As in Practice 4.2, <code>coef()</code> with <code>model = "zero"</code> picks the zero part. Exponentiate its coefficients to get odds ratios for being a structural zero. The second line gives 95% confidence intervals for every coefficient in both parts. Rows for the zero part start with <code>zero_</code>.</p>
 <div class="cell" data-exercise="zero_or" data-caption="Odds ratios for never using">
 <div>
 <div id="webr-2" class="exercise-cell">

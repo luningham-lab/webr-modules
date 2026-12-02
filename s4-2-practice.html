@@ -149,7 +149,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJGaXQgYSBaSVAgKGRlbW9uc3RyYXRpb24pIiwiZWRpdCI6dHJ1ZSwi
 </script>
 </div>
 </div>
-<p>The output has two blocks. <strong>Count model coefficients</strong> use a log link, so exponentiating them gives rate ratios. <strong>Zero-inflation model coefficients</strong> use a logit link, so exponentiating them gives odds ratios for being a structural zero.</p>
+<p>The output has two blocks. <strong>Count model coefficients</strong> use a log link, so exponentiating them gives rate ratios. <strong>Zero-inflation model coefficients</strong> use a logit link, so exponentiating them gives odds ratios for being a structural zero. <code>coef()</code> returns a model’s coefficients, and its <code>model</code> argument picks one part, <code>"count"</code> or <code>"zero"</code>.</p>
 <p><strong>Pause and interpret.</strong> Check the two parts of the ZIP output. Are any predictors significant in the zero part? What about the count part? How would you interpret these findings?</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">

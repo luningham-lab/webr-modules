@@ -376,7 +376,7 @@ eyJhdHRyIjp7ImNhcHRpb24iOiJBZGQgeWVhcnMgc21va2VkIHlvdXJzZWxmIiwiZWRpdCI6dHJ1ZSwi
 </section>
 <section id="from-ratios-to-predicted-counts" class="level2">
 <h2 class="anchored" data-anchor-id="from-ratios-to-predicted-counts">From ratios to predicted counts</h2>
-<p>A rate ratio is relative. To express the effect in cigarettes, ask the model for the expected count in each group. As in the reading, <code>emmeans()</code> does this. The argument <code>regrid = "response"</code> returns counts rather than log counts, and <code>pairs()</code> takes the difference between the groups.</p>
+<p>A rate ratio is relative. To express the effect in cigarettes, ask the model for the expected count in each group, using <code>emmeans()</code>, <code>pairs()</code>, and <code>confint()</code> as in the reading.</p>
 <p>Fill in the blanks to get predicted cigarettes for each group from <code>my_fit</code>, then the difference.</p>
 <div class="cell" data-exercise="predicted_counts" data-caption="Predicted cigarettes for each group">
 <div>
